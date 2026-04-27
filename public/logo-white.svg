@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 60" fill="none" role="img" aria-label="Softtrades Technology">
+  <defs>
+    <linearGradient id="softtradesGoldLight" x1="8" y1="4" x2="46" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5C96A"/>
+      <stop offset="1" stop-color="#D39B33"/>
+    </linearGradient>
+    <linearGradient id="softtradesNavyLight" x1="7" y1="7" x2="53" y2="53" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1A365E"/>
+      <stop offset="1" stop-color="#0B1528"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="52" height="52" rx="16" fill="url(#softtradesNavyLight)"/>
+  <path d="M17 38L29 16H40L28 38H17Z" fill="url(#softtradesGoldLight)"/>
+  <path d="M28 26H43V44H28" stroke="#FFF3CF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13 18H29V34H13" stroke="#FFF3CF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="26" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="21" fill="white" letter-spacing="-0.4">Softtrades</text>
+  <text x="72" y="44" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="700" font-size="11.5" fill="#F3D588" letter-spacing="2.2">TECHNOLOGY</text>
+</svg>
