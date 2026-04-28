@@ -32,7 +32,7 @@ const Footer = () => (
     <div className="max-w-7xl mx-auto">
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
         <div>
-          <img src="/logo-white.svg" alt="Softtrades Technology" className="h-10 w-auto mb-5" />
+          <img src="/logo-white.png" alt="Softtrades Technology" className="h-10 w-auto mb-5" />
           <p className="text-accent-foreground/60 text-sm leading-relaxed">
             Softtrades Technology Pvt Ltd — building reliable, domain-specific software for businesses that demand precision.
           </p>

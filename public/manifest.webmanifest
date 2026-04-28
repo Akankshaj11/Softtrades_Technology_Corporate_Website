@@ -9,7 +9,7 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/logo-icon.svg",
+      "src": "/logo-icon.png",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

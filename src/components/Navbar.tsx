@@ -27,7 +27,7 @@ const Navbar = () => {
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <Link to="/" className="flex items-center">
           <img
-            src="/logo-white.svg"
+            src="/logo-white.png"
             alt="Softtrades Technology"
             className="h-9 w-auto"
           />
