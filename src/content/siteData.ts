@@ -7,7 +7,6 @@ export const navigation = [
   { label: "Offerings", href: "/offerings" },
   { label: "Projects", href: "/projects" },
   { label: "Reviews", href: "/reviews" },
-  { label: "Contact", href: "/contact" },
 ] as const;
 
 export const homeCards = [
@@ -111,7 +110,7 @@ export const projectCards = [
   {
     title: "Mobile Experience Suite",
     description: "A responsive mobile-first product interface with secure authentication and fast task flows.",
-    image: "https://images.unsplash.com/photo-1512941691920-25bcd09d6d63?w=800&q=80",
+    image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800&q=80",
     tag: "Mobile app",
     metrics: ["iOS + Android", "Offline mode", "Smart sync"],
   },
@@ -223,7 +222,7 @@ export const technologyStack = [
   { name: "Node.js", icon: "SiNodedotjs" },
   { name: "PostgreSQL", icon: "SiPostgresql" },
   { name: "Redis", icon: "SiRedis" },
-  { name: "AWS", icon: "SiAmazon" },
+  { name: "AWS", icon: "FaAws" },
   { name: "Docker", icon: "SiDocker" },
   { name: "Kubernetes", icon: "SiKubernetes" },
   { name: "GraphQL", icon: "SiGraphql" },
