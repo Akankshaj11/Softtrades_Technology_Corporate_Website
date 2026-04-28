@@ -1,6 +1,6 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { useState } from "react";
-import { Send, Mail, MessageCircle } from "lucide-react";
+import { Send, Mail, MessageCircle, PhoneCall, MapPinned } from "lucide-react";
 
 const ContactSection = () => {
   const { ref, isVisible } = useScrollAnimation();
@@ -38,7 +38,7 @@ const ContactSection = () => {
             }`}
             style={{ animationDelay: "0.1s" }}
           >
-            Ready to automate your messaging? We'd love to hear from you.
+            Share your product goals, timeline, or support requirement and our team will respond with a clear next step.
           </p>
 
           <div
@@ -62,7 +62,25 @@ const ContactSection = () => {
               </div>
               <div>
                 <div className="text-sm text-muted-foreground">Chat with us on</div>
-                <span className="font-semibold text-foreground">WhatsApp</span>
+                <a href="https://wa.me/918788883025" className="font-semibold text-foreground hover:text-accent transition-colors">WhatsApp</a>
+              </div>
+            </div>
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-secondary flex items-center justify-center">
+                <PhoneCall className="w-5 h-5 text-accent" />
+              </div>
+              <div>
+                <div className="text-sm text-muted-foreground">Call us</div>
+                <a href="tel:+918788883025" className="font-semibold text-foreground hover:text-accent transition-colors">+91 87888 83025</a>
+              </div>
+            </div>
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-secondary flex items-center justify-center">
+                <MapPinned className="w-5 h-5 text-accent" />
+              </div>
+              <div>
+                <div className="text-sm text-muted-foreground">Location</div>
+                <span className="font-semibold text-foreground">Pune, Maharashtra, India</span>
               </div>
             </div>
           </div>
@@ -84,18 +102,18 @@ const ContactSection = () => {
           />
           <input
             type="email"
-            placeholder="Your Email"
+            placeholder="Work Email"
             required
             className="w-full px-5 py-3.5 rounded-xl bg-secondary/50 border border-border focus:outline-none focus:ring-2 focus:ring-accent/30 transition-all text-sm"
           />
           <input
             type="text"
-            placeholder="WhatsApp Number (optional)"
+            placeholder="Company / Project Name"
             className="w-full px-5 py-3.5 rounded-xl bg-secondary/50 border border-border focus:outline-none focus:ring-2 focus:ring-accent/30 transition-all text-sm"
           />
           <textarea
             rows={4}
-            placeholder="Your message..."
+            placeholder="Briefly describe the challenge, timeline, and what success looks like."
             className="w-full px-5 py-3.5 rounded-xl bg-secondary/50 border border-border focus:outline-none focus:ring-2 focus:ring-accent/30 transition-all resize-none text-sm"
           />
           <button

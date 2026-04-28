@@ -99,6 +99,14 @@ export default {
           "0%": { opacity: "0", transform: "translateX(-60px)" },
           "100%": { opacity: "1", transform: "translateX(0)" },
         },
+        drift: {
+          "0%, 100%": { transform: "translate3d(0, 0, 0) scale(1)" },
+          "50%": { transform: "translate3d(0, -12px, 0) scale(1.02)" },
+        },
+        "border-flow": {
+          "0%": { backgroundPosition: "0% 50%" },
+          "100%": { backgroundPosition: "100% 50%" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -108,6 +116,8 @@ export default {
         "scale-in": "scale-in 0.5s ease-out forwards",
         "slide-left": "slide-left 0.7s ease-out forwards",
         "slide-right": "slide-right 0.7s ease-out forwards",
+        drift: "drift 8s ease-in-out infinite",
+        "border-flow": "border-flow 8s linear infinite",
       },
     },
   },

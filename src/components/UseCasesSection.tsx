@@ -24,7 +24,7 @@ const UseCasesSection = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid lg:grid-cols-3 gap-8 items-start mb-12">
           {items.map((uc, i) => {
             const Icon = ucIcons[i];
             return (

@@ -25,23 +25,39 @@ const HowItWorksSection = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="flex justify-between items-center gap-8">
           {steps.map((s, i) => {
             const Icon = stepIcons[i];
             return (
               <div
                 key={i}
-                className={`relative bg-card rounded-2xl p-7 border border-border/50 text-center opacity-0 ${isVisible ? "animate-fade-up" : ""}`}
+                className={`relative flex flex-col items-center text-center opacity-0 ${isVisible ? "animate-fade-up" : ""}`}
                 style={{ animationDelay: `${0.15 + i * 0.1}s` }}
               >
-                <div className="text-5xl font-black text-primary/8 absolute top-4 right-5">{stepNums[i]}</div>
-                <div className="w-14 h-14 rounded-2xl gradient-primary-bg flex items-center justify-center mx-auto mb-5 shadow-md">
-                  <Icon className="w-6 h-6 text-primary-foreground" />
+                {/* Number badge */}
+                <div className="relative mb-4">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-lg">
+                    {stepNums[i]}
+                  </div>
+                  <div className="absolute -top-2 -right-2 bg-primary text-primary-foreground text-xs font-bold px-2 py-1 rounded-full">
+                    {stepNums[i]}
+                  </div>
                 </div>
-                <h3 className="text-base font-bold mb-2">{s.title}</h3>
+
+                {/* Icon */}
+                <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                  <Icon className="w-6 h-6 text-primary" />
+                </div>
+
+                {/* Title */}
+                <h3 className="text-lg font-bold text-foreground mb-2">{s.title}</h3>
+
+                {/* Description */}
                 <p className="text-muted-foreground text-sm leading-relaxed">{s.description}</p>
+
+                {/* Dotted line connector */}
                 {i < steps.length - 1 && (
-                  <div className="hidden lg:block absolute top-1/2 -right-3 w-6 h-0.5 bg-border" />
+                  <div className="absolute top-8 left-1/2 w-full h-0.5 border-t border-dashed border-border/50 -z-10"></div>
                 )}
               </div>
             );
