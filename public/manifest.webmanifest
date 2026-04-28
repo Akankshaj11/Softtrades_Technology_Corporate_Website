@@ -4,8 +4,8 @@
   "description": "Corporate website for Softtrades Technology, delivering software solutions for trading, forex, agriculture, web, mobile, and ecommerce businesses.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f0d1a",
-  "theme_color": "#7c4dff",
+  "background_color": "#edf2ff",
+  "theme_color": "#2f2a72",
   "orientation": "portrait",
   "icons": [
     {
