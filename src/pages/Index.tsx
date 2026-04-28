@@ -3,22 +3,35 @@ import PageHero from "@/components/PageHero";
 import { whyChooseUs, testimonials, processSteps, technologyStack } from "@/content/siteData";
 import { Link } from "react-router-dom";
 import { Star } from "lucide-react";
-import * as SI from "react-icons/si";
+import { FaAws } from "react-icons/fa6";
+import {
+  SiGit,
+  SiGraphql,
+  SiKubernetes,
+  SiNodedotjs,
+  SiPostgresql,
+  SiPython,
+  SiReact,
+  SiRedis,
+  SiTailwindcss,
+  SiTypescript,
+  SiDocker,
+} from "react-icons/si";
 
 // Map icon names to icon components
 const iconMap: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
-  SiPython: SI.SiPython,
-  SiReact: SI.SiReact,
-  SiTypescript: SI.SiTypescript,
-  SiNodedotjs: SI.SiNodedotjs,
-  SiPostgresql: SI.SiPostgresql,
-  SiRedis: SI.SiRedis,
-  SiAmazon: SI.SiAmazon,
-  SiDocker: SI.SiDocker,
-  SiKubernetes: SI.SiKubernetes,
-  SiGraphql: SI.SiGraphql,
-  SiTailwindcss: SI.SiTailwindcss,
-  SiGit: SI.SiGit,
+  SiPython,
+  SiReact,
+  SiTypescript,
+  SiNodedotjs,
+  SiPostgresql,
+  SiRedis,
+  FaAws,
+  SiDocker,
+  SiKubernetes,
+  SiGraphql,
+  SiTailwindcss,
+  SiGit,
 };
 
 const Index = () => {
@@ -79,7 +92,6 @@ const Index = () => {
                 <p className="mb-2 text-xs leading-tight text-foreground italic">\"{testimonial.quote}\"</p>
                 <div>
                   <p className="text-sm font-bold text-foreground leading-tight">{testimonial.name}</p>
-                  <p className="text-sm text-muted-foreground">{testimonial.role} at {testimonial.company}</p>
                 </div>
               </div>
             ))}

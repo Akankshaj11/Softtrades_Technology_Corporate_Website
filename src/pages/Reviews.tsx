@@ -2,6 +2,12 @@ import { Star } from "lucide-react";
 import SiteShell from "@/components/SiteShell";
 import { reviews, contactMethods } from "@/content/siteData";
 
+const reviewContactMethods = contactMethods.map((method) =>
+  method.label === "Email"
+    ? { ...method, value: "support@softtrades.in", href: "mailto:support@softtrades.in" }
+    : method,
+);
+
 const Reviews = () => {
   return (
     <SiteShell>
@@ -36,25 +42,23 @@ const Reviews = () => {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-6 lg:grid-cols-3">
             {reviews.map((review) => (
-              <article key={review.name} className="rounded-[2rem] border border-border/60 bg-card/90 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-                <div className="mb-4 flex items-center gap-1 text-amber-400">
+              <article key={review.name} className="flex h-full flex-col rounded-[2rem] border border-border/60 bg-card/90 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+                <div className="mb-3 flex items-center gap-1 text-amber-400">
                   {Array.from({ length: review.rating }).map((_, index) => (
-                    <Star key={index} className="h-5 w-5 fill-current" />
+                    <Star key={index} className="h-4 w-4 fill-current" />
                   ))}
                 </div>
-                <p className="text-sm leading-7 text-muted-foreground">“{review.quote}”</p>
-                <div className="mt-6 border-t border-border/60 pt-4">
+                <p className="min-h-[4.75rem] flex-1 text-sm leading-6 text-muted-foreground">“{review.quote}”</p>
+                <div className="mt-4 border-t border-border/60 pt-3">
                   <h3 className="text-lg font-bold text-foreground">{review.name}</h3>
                   <p className="text-sm text-primary">{review.company}</p>
-                  <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">{review.role}</p>
-                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{review.contact}</p>
                 </div>
               </article>
             ))}
           </div>
 
           <div className="mt-10 grid gap-6 rounded-[2rem] border border-border/60 bg-muted/30 p-6 lg:grid-cols-4">
-            {contactMethods.map((method) => (
+            {reviewContactMethods.map((method) => (
               <a key={method.label} href={method.href} className="rounded-2xl border border-border/60 bg-card/90 p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
                 <div className="text-sm font-bold uppercase tracking-[0.2em] text-primary">{method.label}</div>
                 <div className="mt-2 text-base font-semibold text-foreground">{method.value}</div>

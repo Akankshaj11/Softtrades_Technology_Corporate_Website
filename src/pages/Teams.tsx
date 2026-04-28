@@ -1,6 +1,5 @@
 import SiteShell from "@/components/SiteShell";
 import ProblemSolutionSection from "@/components/ProblemSolutionSection";
-import { teamMembers } from "@/content/siteData";
 
 const Teams = () => {
   return (

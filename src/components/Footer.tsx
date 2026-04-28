@@ -1,4 +1,12 @@
 import { Link } from "react-router-dom";
+import { FaLinkedinIn, FaInstagram, FaXTwitter, FaYoutube } from "react-icons/fa6";
+
+const socialLinks = [
+  { label: "LinkedIn", icon: FaLinkedinIn },
+  { label: "Instagram", icon: FaInstagram },
+  { label: "X", icon: FaXTwitter },
+  { label: "YouTube", icon: FaYoutube },
+];
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -57,6 +65,25 @@ const Footer = () => (
             <li><a href="tel:+918788883025" className="text-accent-foreground/60 text-sm hover:text-accent-foreground transition-colors">+91 87888 83025</a></li>
             <li className="text-accent-foreground/60 text-sm">Pune, Maharashtra, India</li>
           </ul>
+        </div>
+      </div>
+
+      <div className="mb-8 flex items-center gap-4">
+        <span className="text-accent-foreground/40 text-sm uppercase tracking-[0.2em]">Follow</span>
+        <div className="flex items-center gap-3">
+          {socialLinks.map((social) => {
+            const Icon = social.icon;
+            return (
+              <span
+                key={social.label}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-accent-foreground/15 bg-accent-foreground/5 text-accent-foreground/80 transition-colors hover:bg-accent-foreground hover:text-accent"
+                title={social.label}
+                aria-label={social.label}
+              >
+                <Icon className="h-4 w-4" />
+              </span>
+            );
+          })}
         </div>
       </div>
 

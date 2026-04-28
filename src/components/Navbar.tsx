@@ -10,7 +10,6 @@ const links = [
   { label: "Offerings", href: "/offerings" },
   { label: "Projects", href: "/projects" },
   { label: "Reviews", href: "/reviews" },
-  { label: "Contact", href: "/contact" },
 ];
 
 const Navbar = () => {
