@@ -1,5 +1,6 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { ArrowRight, Zap } from "lucide-react";
+import { Link } from "react-router-dom";
 import { translations } from "@/i18n/translations";
 
 const CTASection = () => {
@@ -33,12 +34,10 @@ const CTASection = () => {
             </p>
 
             <div className="flex justify-center">
-              <a href="#careers">
-                <button className="bg-primary-foreground text-primary font-bold px-10 py-4 rounded-full text-lg hover:scale-[1.03] transition-transform duration-300 shadow-lg flex items-center gap-2 mx-auto">
+              <Link to="/contact" className="bg-primary-foreground text-primary font-bold px-10 py-4 rounded-full text-lg hover:scale-[1.03] transition-transform duration-300 shadow-lg flex items-center gap-2 mx-auto">
                   {t.button.en}
                   <ArrowRight className="w-5 h-5" />
-                </button>
-              </a>
+              </Link>
             </div>
 
             <p className="text-primary-foreground/40 text-sm mt-6">
