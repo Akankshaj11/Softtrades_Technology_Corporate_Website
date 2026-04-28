@@ -36,7 +36,7 @@ const iconMap: Record<string, React.ComponentType<{ size?: number; className?: s
 
 const Index = () => {
   return (
-    <SiteShell>
+    <SiteShell animatePage={false}>
       <PageHero
         eyebrow="Welcome to Softtrades Technology"
         title="Pioneering Software for Trading & Beyond"

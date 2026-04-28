@@ -1,6 +1,7 @@
 import SiteShell from "@/components/SiteShell";
 import ProductHighlightsSection from "@/components/ProductHighlightsSection";
 import { projectCards } from "@/content/siteData";
+import laptopTradingImg from "@/assets/laptop_trading.png";
 
 const Projects = () => {
   return (
@@ -10,7 +11,7 @@ const Projects = () => {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-12 md:grid-cols-2 items-center">
             <div className="overflow-hidden rounded-2xl">
-              <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80" alt="Project showcase" className="w-full h-full object-cover" />
+              <img src={laptopTradingImg} alt="Project showcase" className="w-full h-full object-cover" />
             </div>
             <div className="space-y-6">
               <div>
@@ -51,13 +52,7 @@ const Projects = () => {
               <article key={project.title} className="overflow-hidden rounded-[2rem] border border-border/60 bg-card/90 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                 <div className="grid gap-0 md:grid-cols-[0.95fr_1.05fr]">
                   <div className="relative min-h-[280px] overflow-hidden bg-muted">
-                    {project.video ? (
-                      <video controls poster={project.image} className="h-full w-full object-cover">
-                        <source src={project.video} type="video/mp4" />
-                      </video>
-                    ) : (
-                      <img src={project.image} alt={project.title} className="h-full w-full object-cover" />
-                    )}
+                    <img src={project.image} alt={project.title} className="h-full w-full object-cover" />
                     <div className="absolute left-4 top-4 rounded-full bg-background/90 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-primary shadow-sm backdrop-blur">
                       {project.tag}
                     </div>
@@ -75,7 +70,7 @@ const Projects = () => {
                       ))}
                     </div>
                     <div className="rounded-2xl border border-border/60 bg-muted/40 p-4 text-sm leading-7 text-muted-foreground">
-                      Each project card is framed with a clean blue-grey visual language and subtle motion so it feels like a professional corporate showcase.
+                      {project.details}
                     </div>
                   </div>
                 </div>
@@ -89,3 +84,8 @@ const Projects = () => {
 };
 
 export default Projects;
+
+
+
+
+

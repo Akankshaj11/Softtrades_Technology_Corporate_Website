@@ -88,7 +88,7 @@ const PageHero = ({
             <img src={image} alt={imageAlt} className="h-full w-full rounded-[1.75rem] object-cover" />
             <div className="absolute right-6 top-6 rounded-2xl border border-border/70 bg-background/90 px-4 py-3 shadow-lg backdrop-blur animate-float">
               <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-muted-foreground">Corporate delivery</p>
-              <p className="mt-1 text-sm font-semibold text-foreground">Blue-grey UI with motion-heavy polish</p>
+              <p className="mt-1 text-sm font-semibold text-foreground">From Concept to Scalable Reality.</p>
             </div>
           </div>
         </div>

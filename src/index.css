@@ -136,6 +136,19 @@
   100% { background-position: 100% 50%; }
 }
 
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
 @keyframes count-up {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
@@ -152,3 +165,17 @@
 .animate-pulse-ring { animation: pulse-ring 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
 .animate-blob { animation: blob 8s ease-in-out infinite; }
 .animate-border-flow { animation: border-flow 8s linear infinite; }
+.animate-page-enter { animation: page-enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-delay,
+  .animate-drift,
+  .animate-shimmer,
+  .animate-pulse-ring,
+  .animate-blob,
+  .animate-border-flow,
+  .animate-page-enter {
+    animation: none !important;
+  }
+}

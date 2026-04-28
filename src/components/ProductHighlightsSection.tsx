@@ -2,13 +2,14 @@
 
 
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import screenOverview from "@/assets/screen-overview.svg";
-import screenSettings from "@/assets/screen-settings.svg";
-import screenTriggers from "@/assets/screen-triggers.svg";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { translations } from "@/i18n/translations";
 
-const imgs = [screenOverview, screenTriggers, screenSettings];
+const imgs = [
+  "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=80",
+  "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?w=900&q=80",
+  "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900&q=80",
+];
 
 const ProductHighlightsSection = () => {
   const { ref, isVisible } = useScrollAnimation();

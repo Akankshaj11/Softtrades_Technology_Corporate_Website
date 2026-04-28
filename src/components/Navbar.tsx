@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { NavLink } from "@/components/NavLink";
+import { softtradesLogo } from "@/lib/branding";
 
 const links = [
   { label: "Home", href: "/" },
@@ -24,10 +25,10 @@ const Navbar = () => {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-accent text-accent-foreground shadow-md">
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link to="/" className="flex items-center">
+      <div className="max-w-7xl mx-auto px-2 py-4 flex items-center justify-between">
+        <Link to="/" className="flex items-center -ml-1">
           <img
-            src="/logo-white.svg"
+            src={softtradesLogo}
             alt="Softtrades Technology"
             className="h-9 w-auto"
           />
