@@ -98,27 +98,27 @@ const ContactSection = () => {
             type="text"
             placeholder="Your Name"
             required
-            className="w-full px-5 py-3.5 rounded-xl bg-secondary/50 border border-border focus:outline-none focus:ring-2 focus:ring-accent/30 transition-all text-sm"
+            className="w-full px-5 py-3.5 rounded-xl bg-secondary/60 border border-border focus:outline-none focus:ring-2 focus:ring-accent/30 transition-all text-sm text-foreground placeholder:text-foreground/60"
           />
           <input
             type="email"
             placeholder="Work Email"
             required
-            className="w-full px-5 py-3.5 rounded-xl bg-secondary/50 border border-border focus:outline-none focus:ring-2 focus:ring-accent/30 transition-all text-sm"
+            className="w-full px-5 py-3.5 rounded-xl bg-secondary/60 border border-border focus:outline-none focus:ring-2 focus:ring-accent/30 transition-all text-sm text-foreground placeholder:text-foreground/60"
           />
           <input
             type="text"
             placeholder="Company / Project Name"
-            className="w-full px-5 py-3.5 rounded-xl bg-secondary/50 border border-border focus:outline-none focus:ring-2 focus:ring-accent/30 transition-all text-sm"
+            className="w-full px-5 py-3.5 rounded-xl bg-secondary/60 border border-border focus:outline-none focus:ring-2 focus:ring-accent/30 transition-all text-sm text-foreground placeholder:text-foreground/60"
           />
           <textarea
             rows={4}
             placeholder="Briefly describe the challenge, timeline, and what success looks like."
-            className="w-full px-5 py-3.5 rounded-xl bg-secondary/50 border border-border focus:outline-none focus:ring-2 focus:ring-accent/30 transition-all resize-none text-sm"
+            className="w-full px-5 py-3.5 rounded-xl bg-secondary/60 border border-border focus:outline-none focus:ring-2 focus:ring-accent/30 transition-all resize-none text-sm text-foreground placeholder:text-foreground/60"
           />
           <button
             type="submit"
-            className="w-full gradient-bg text-primary-foreground font-semibold py-4 rounded-xl text-base hover:opacity-90 transition-all duration-200 flex items-center justify-center gap-2"
+            className="w-full gradient-primary-bg text-primary-foreground font-semibold py-4 rounded-xl text-base shadow-lg shadow-primary/20 hover:opacity-95 hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2"
           >
             {submitted ? (
               "Thank you! ✓"

@@ -4,14 +4,14 @@ import { Link } from "react-router-dom";
 
 const teamMembers = [
   {
-    name: "Aarav Kulkarni",
+    name: "Atul Nagane",
     designation: "Founder & Strategy Director",
     photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
     summary: "Leads product vision, client consulting, and long-term solution strategy across finance and enterprise software.",
   },
   {
-    name: "Neha Sharma",
-    designation: "Head of Product Engineering",
+    name: "Akanksha Jedhe",
+    designation: "Full Stack Developer",
     photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80",
     summary: "Drives architecture, delivery systems, and engineering quality across web platforms and custom software builds.",
   },

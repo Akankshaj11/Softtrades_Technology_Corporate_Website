@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { FaLinkedinIn, FaInstagram, FaXTwitter, FaYoutube } from "react-icons/fa6";
+import { softtradesLogo } from "@/lib/branding";
 
 const socialLinks = [
   { label: "LinkedIn", icon: FaLinkedinIn },
@@ -25,6 +26,8 @@ const offerings = [
   "Mobile Applications",
   "Web Applications",
   "Payment Integration",
+  "Cloud Services",
+  "Web Design",
 ];
 
 const Footer = () => (
@@ -32,7 +35,7 @@ const Footer = () => (
     <div className="max-w-7xl mx-auto">
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
         <div>
-          <img src="/logo-white.svg" alt="Softtrades Technology" className="h-10 w-auto mb-5" />
+          <img src={softtradesLogo} alt="Softtrades Technology" className="h-9 w-auto mb-5" />
           <p className="text-accent-foreground/60 text-sm leading-relaxed">
             Softtrades Technology Pvt Ltd — building reliable, domain-specific software for businesses that demand precision.
           </p>
@@ -88,7 +91,10 @@ const Footer = () => (
       </div>
 
       <div className="border-t border-accent-foreground/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        <p className="text-accent-foreground/40 text-sm">© 2026 Softtrades Technology Pvt Ltd. All rights reserved.</p>
+        <div>
+          <p className="text-accent-foreground/40 text-sm">© 2026 Softtrades Technology Pvt Ltd. All rights reserved.</p>
+          <p className="text-accent-foreground/50 text-xs mt-1">CIN: U11111111111111111111</p>
+        </div>
         <p className="text-accent-foreground/40 text-sm">Built for performance, reliability, and business growth</p>
       </div>
     </div>

@@ -1,4 +1,7 @@
 import { Rocket, Zap, Users } from "lucide-react";
+import softtrading_mobile from "@/assets/softtrading_mobile.png";
+import softysms_mobile from "@/assets/softysms_mobile.png";
+import matoshri_mobile from "@/assets/matoshri_mobile.png";
 
 export const navigation = [
   { label: "Home", href: "/" },
@@ -74,14 +77,14 @@ export const whyChooseUs = [
 
 export const teamMembers = [
   {
-    name: "Aarav Kulkarni",
+    name: "Atul Nagane",
     designation: "Founder & Strategy Director",
     photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
     summary: "Leads product vision, client consulting, and long-term solution strategy across finance and enterprise software.",
   },
   {
-    name: "Neha Sharma",
-    designation: "Head of Product Engineering",
+    name: "Akanksha Jedhe",
+    designation: "Full Stack Developer",
     photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80",
     summary: "Drives architecture, delivery systems, and engineering quality across web platforms and custom software builds.",
   },
@@ -101,58 +104,54 @@ export const teamMembers = [
 
 export const projectCards = [
   {
-    title: "Operations Command Center",
-    description: "A live delivery dashboard that tracks throughput, blockers, and release readiness in one view.",
-    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80",
-    tag: "Dashboard",
-    metrics: ["12 modules", "99.9% uptime", "Real-time telemetry"],
+    title: "Softtrades - Automated Trading Platform",
+    description: "A fully automated trading ecosystem designed for precision, consistency, and real-time execution.",
+    image: softtrading_mobile,
+    tag: "Website",
+    metrics: ["25+ active traders", "99.9% uptime", "80% win ratio"],
+    details: "Built with a clean, high-performance architecture and intelligent automation, delivering a seamless and professional trading experience.",
   },
   {
-    title: "Mobile Experience Suite",
-    description: "A responsive mobile-first product interface with secure authentication and fast task flows.",
-    image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800&q=80",
+    title: "Softysms - Auto Promotion Service for Indian Businesses",
+    description: "An intelligent automation system that converts every incoming call into a potential lead instantly.",
+    image: softysms_mobile,
     tag: "Mobile app",
-    metrics: ["iOS + Android", "Offline mode", "Smart sync"],
+    metrics: ["1K+ users", "1L+ SMS sent", "4.8★ rating"],
+    details: "Built for Indian businesses, this system delivers instant SMS + WhatsApp responses with zero manual effort—ensuring no lead is ever missed.",
   },
   {
-    title: "Strategy Demo Reel",
-    description: "A short motion walkthrough used for sales conversations, demos, and onboarding previews.",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80",
-    tag: "Video",
-    metrics: ["2 min reel", "Client-facing", "Interactive demo"],
-    video: "https://www.w3schools.com/html/mov_bbb.mp4",
+    title: "Matoshri - Agro Consultancy Platform for Modern Farming",
+    description: "Expert-driven agricultural guidance designed to improve yield, quality, and farm efficiency.",
+    image: matoshri_mobile,
+    tag: "Web Application",
+    metrics: ["2k+ farmers supported", "95% farm success rate", "28% average yield growth"],
+    details: "Built on practical field experience, delivering step-by-step guidance from soil preparation to harvest for consistent farm success.",
   },
 ] as const;
 
 export const reviews = [
   {
-    name: "Meera Joshi",
-    company: "FinEdge Markets",
+    name: "Kaushal Tolani",
+    // company: "FinEdge Markets",
     rating: 5,
     quote: "The team kept delivery predictable, transparent, and technically sound from the first workshop to launch.",
-    contact: "meera.joshi@finedge.example · +91 90000 12001",
-    role: "Operations Director",
   },
   {
-    name: "Arjun Shah",
-    company: "AgroPulse Systems",
+    name: "Mahesh Tad",
+    // company: "AgroPulse Systems",
     rating: 5,
     quote: "We got a polished product and practical communication. Every milestone was easy to track and approve.",
-    contact: "arjun.shah@agropulse.example · +91 90000 12002",
-    role: "Founder",
   },
   {
     name: "Kavita Rao",
-    company: "TradeCore Studio",
-    rating: 5,
+    // company: "TradeCore Studio",
+    rating: 4,
     quote: "Softtrades handled both the engineering and the presentation layer like a mature product team.",
-    contact: "kavita.rao@tradecore.example · +91 90000 12003",
-    role: "Product Lead",
   },
 ] as const;
 
 export const contactMethods = [
-  { label: "Email", value: "soft.trades01@gmail.com", href: "mailto:soft.trades01@gmail.com" },
+  { label: "Email", value: "support@softtrades.in", href: "mailto:support@softtrades.in" },
   { label: "Phone", value: "+91 87888 83025", href: "tel:+918788883025" },
   { label: "WhatsApp", value: "Chat with our team", href: "https://wa.me/918788883025" },
   { label: "Location", value: "Pune, Maharashtra, India", href: "https://maps.google.com/?q=Pune%2C%20Maharashtra%2C%20India" },
@@ -160,14 +159,14 @@ export const contactMethods = [
 
 export const testimonials = [
   {
-    name: "Meera Joshi",
+    name: "Kaushal Tolani",
     company: "FinEdge Markets",
     rating: 5,
     quote: "Softtrades delivered a trading platform that exceeded our expectations. The team was professional, responsive, and truly understood our business needs.",
     role: "Operations Director",
   },
   {
-    name: "Arjun Shah",
+    name: "Mahesh Tad",
     company: "AgroPulse Systems",
     rating: 5,
     quote: "Working with Softtrades was a game-changer for our startup. They took our vision and turned it into a robust, scalable product.",
@@ -176,7 +175,7 @@ export const testimonials = [
   {
     name: "Kavita Rao",
     company: "TradeCore Studio",
-    rating: 5,
+    rating: 4,
     quote: "The technical expertise and attention to detail they bring to every project is remarkable. Highly recommended for any serious software initiative.",
     role: "Product Lead",
   },

@@ -34,7 +34,7 @@ const Teams = () => {
               </div>
             </div>
             <div className="overflow-hidden rounded-2xl">
-              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80" alt="Softtrades team" className="w-full h-full object-cover" />
+              <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&q=80" alt="Softtrades team" className="w-full h-full object-cover" />
             </div>
           </div>
         </div>
@@ -43,7 +43,7 @@ const Teams = () => {
       <section className="px-4 pb-24">
         <div className="mx-auto grid max-w-7xl gap-8 rounded-[2.25rem] border border-border/60 bg-card/90 p-8 shadow-[0_20px_80px_-24px_hsl(208_75%_22%_/.18)] lg:grid-cols-[0.9fr_1.1fr]">
           <div className="overflow-hidden rounded-[1.75rem] border border-border/60">
-            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80" alt="Team planning in a boardroom" className="h-full w-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80" alt="Team planning in a boardroom" className="h-full w-full object-cover" />
           </div>
           <div className="space-y-5">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary">Operating style</p>
