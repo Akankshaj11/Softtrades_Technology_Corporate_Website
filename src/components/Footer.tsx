@@ -93,7 +93,7 @@ const Footer = () => (
       <div className="border-t border-accent-foreground/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
         <div>
           <p className="text-accent-foreground/40 text-sm">© 2026 Softtrades Technology Pvt Ltd. All rights reserved.</p>
-          <p className="text-accent-foreground/50 text-xs mt-1">CIN: U11111111111111111111</p>
+          <p className="text-accent-foreground/50 text-xs mt-1">CIN: U62099PN2026PTC255082</p>
         </div>
         <p className="text-accent-foreground/40 text-sm">Built for performance, reliability, and business growth</p>
       </div>

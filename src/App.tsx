@@ -55,8 +55,8 @@ const setHeadAsset = (selector: string, attribute: "href" | "content", value: st
 
 const BrandAssets = () => {
   useEffect(() => {
-    setHeadAsset('link[rel="icon"]', "href", softtradesLogo);
-    setHeadAsset('link[rel="apple-touch-icon"]', "href", softtradesLogo);
+    setHeadAsset('link[rel="icon"]', "href", "/favicon.ico");
+    setHeadAsset('link[rel="apple-touch-icon"]', "href", "/favicon.ico");
     const manifest = {
       name: "Softtrades Technology",
       short_name: "Softtrades",
@@ -66,9 +66,9 @@ const BrandAssets = () => {
       theme_color: "#7c4dff",
       icons: [
         {
-          src: softtradesLogo,
+          src: "/favicon.ico",
           sizes: "any",
-          type: "image/png",
+          type: "image/x-icon",
           purpose: "any maskable",
         },
       ],
