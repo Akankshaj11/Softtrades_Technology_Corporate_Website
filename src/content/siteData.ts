@@ -417,7 +417,7 @@ export const projectCards = [
     description: "A professional-grade algorithmic trading control system for precision execution and real-time monitoring.",
     images: [incomax1, incomax2, incomax3],
     initialIndex: 0,
-    tag: "Web Dashboard",
+    tag: "Web Application",
     metrics: ["Multi-leg strategies", "Real-time execution", "99.9% reliability"],
     details: "Engineered for traders, featuring live market indices, execution logs and performance analytics—enabling precision trading.",
   },
