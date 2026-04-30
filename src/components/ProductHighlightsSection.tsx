@@ -1,14 +1,20 @@
-
-
-
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { translations } from "@/i18n/translations";
 
 const imgs = [
-  "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=80",
-  "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?w=900&q=80",
-  "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900&q=80",
+  {
+    src: "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?q=80&w=1106&auto=format&fit=crop",
+    alt: "Dashboard reporting screen with live metrics",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1686061594225-3e92c0cd51b0?q=80&w=1171&auto=format&fit=crop",
+    alt: "Automation controls dashboard with workflow data and process monitoring",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1174&auto=format&fit=crop",
+    alt: "Testing and validation dashboard showing test runs and result charts",
+  },
 ];
 
 const ProductHighlightsSection = () => {
@@ -77,11 +83,11 @@ const ProductHighlightsSection = () => {
               style={{ animationDelay: `${0.15 + i * 0.12}s` }}
             >
               {/* Image */}
-              <div className="mx-auto w-[220px] md:w-[200px] lg:w-[240px] rounded-[2rem] overflow-hidden shadow-2xl border-[5px] border-border mb-6 hover:scale-105 transition-transform duration-500">
+              <div className="soft-frame mx-auto w-[220px] md:w-[200px] lg:w-[240px] rounded-[2rem] overflow-hidden mb-6 hover:scale-105 transition-transform duration-500 bg-background/60 aspect-[4/3]">
                 <img
-                  src={imgs[i]}
-                  alt={s.title}
-                  className="w-full h-auto"
+                  src={imgs[i].src}
+                  alt={imgs[i].alt}
+                  className="h-full w-full object-cover"
                 />
               </div>
 
