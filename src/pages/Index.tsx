@@ -1,8 +1,10 @@
 import SiteShell from "@/components/SiteShell";
 import PageHero from "@/components/PageHero";
-import { whyChooseUs, testimonials, processSteps, technologyStack } from "@/content/siteData";
+import WhyChooseUsSection from "@/components/WhyChooseUsSection";
+import WhyClientsTrustUs from "@/components/WhyClientsTrustUs";
+import { testimonials, processSteps, technologyStack } from "@/content/siteData";
 import { Link } from "react-router-dom";
-import { Star } from "lucide-react";
+import { useState, useEffect } from "react";
 import { FaAws } from "react-icons/fa6";
 import {
   SiGit,
@@ -35,12 +37,22 @@ const iconMap: Record<string, React.ComponentType<{ size?: number; className?: s
 };
 
 const Index = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    const totalSlides = Math.max(1, processSteps.length - 2); // Show 3 cards at a time
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % totalSlides);
+    }, 5000); // Change slide every 5 seconds
+
+    return () => clearInterval(interval);
+  }, []);
   return (
     <SiteShell animatePage={false}>
       <PageHero
         eyebrow="Welcome to Softtrades Technology"
-        title="Pioneering Software for Trading & Beyond"
-        description="We specialize in high-performance algorithmic trading software, robust forex solutions, and custom applications that drive business growth. Explore our world-class technology solutions."
+        title="Delivering Scalable Software Solutions for Modern Businesses"
+        description="We design and develop high-performance web, mobile, and enterprise applications that help organizations operate efficiently, adapt quickly, and grow sustainably."
         image="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80"
         imageAlt="Corporate dashboard hero collage"
         stats={[
@@ -52,76 +64,53 @@ const Index = () => {
         secondaryCta={{ label: "View Projects", href: "/projects" }}
       />
 
-      <section className="px-4 py-24 bg-secondary">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-12 text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary">Why Choose Us</p>
-            <h2 className="text-3xl font-black tracking-tight text-foreground md:text-4xl">Driven by Performance and Precision</h2>
-          </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {whyChooseUs.map((item, index) => (
-              <div key={index} className="rounded-lg bg-card p-8 shadow-sm flex items-start gap-6 border border-border/50">
-                <div className="rounded-full bg-primary/10 p-4 text-primary flex-shrink-0">
-                  <item.icon className="h-8 w-8" />
-                </div>
-                <div>
-                  <h3 className="mb-2 text-xl font-bold">{item.title}</h3>
-                  <p className="text-muted-foreground">{item.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <WhyChooseUsSection />
 
-      {/* Client Testimonials Carousel */}
-      <section className="px-4 py-24">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-12 text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary">Client Success Stories</p>
-            <h2 className="text-3xl font-black tracking-tight text-foreground md:text-4xl">What Our Clients Say</h2>
-          </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {testimonials.map((testimonial, index) => (
-              <div key={index} className="rounded-lg bg-card p-8 shadow-sm border border-border/50 flex flex-col justify-between min-h-64">
-                <div className="mb-1 flex gap-1">
-                  {Array.from({ length: testimonial.rating }).map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-primary text-primary" />
-                  ))}
-                </div>
-                <p className="mb-2 text-xs leading-tight text-foreground italic">\"{testimonial.quote}\"</p>
-                <div>
-                  <p className="text-sm font-bold text-foreground leading-tight">{testimonial.name}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <WhyClientsTrustUs />
 
-      {/* Our Process Timeline */}
+      {/* Our Process Timeline - Carousel */}
       <section className="px-4 py-24 bg-secondary">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 text-center">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary">Our Methodology</p>
             <h2 className="text-3xl font-black tracking-tight text-foreground md:text-4xl">How We Work With You</h2>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {processSteps.map((step, index) => (
-              <div key={index} className="rounded-lg bg-card p-8 shadow-sm border border-border/50">
-                <div className="flex gap-6">
-                  <div className="flex-shrink-0">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-lg">
-                      {step.number}
+          
+          {/* Carousel Container */}
+          <div className="relative overflow-hidden">
+            <div className="flex transition-transform duration-500 ease-in-out" style={{ transform: `translateX(-${currentSlide * 33.333}%)` }}>
+              {processSteps.map((step, index) => (
+                <div key={index} className="min-w-[31%] flex justify-center px-2">
+                  <div className="w-full rounded-lg bg-card p-8 shadow-sm border border-border/50">
+                    <div className="flex gap-6">
+                      <div className="flex-shrink-0">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-lg">
+                          {step.number}
+                        </div>
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-lg font-bold text-foreground">{step.title}</h3>
+                        <p className="text-muted-foreground text-sm">{step.description}</p>
+                      </div>
                     </div>
                   </div>
-                  <div className="flex-1">
-                    <h3 className="text-lg font-bold text-foreground">{step.title}</h3>
-                    <p className="text-muted-foreground text-sm">{step.description}</p>
-                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+
+            {/* Carousel Indicators */}
+            <div className="mt-8 flex justify-center gap-2">
+              {Array.from({ length: Math.max(1, processSteps.length - 2) }).map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentSlide(index)}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    index === currentSlide ? "bg-primary w-8" : "bg-border w-2"
+                  }`}
+                  aria-label={`Go to slide ${index + 1}`}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </section>

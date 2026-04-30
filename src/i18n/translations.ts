@@ -91,6 +91,29 @@ export const translations = {
     ]),
   },
 
+  ourStory: {
+    badge: same("Our Story"),
+    headline: same("Softtrades Technology was founded with a clear vision — to bridge the gap between complex business challenges and effective technological solutions."),
+    paragraphs: same([
+      "What began as a focused initiative to build high-performance systems has evolved into a full-scale software development company serving multiple domains, including trading, enterprise applications, and digital platforms.",
+      "Over time, we have successfully delivered 120+ projects, consistently maintaining high client satisfaction by prioritizing reliability, performance, and transparency in every engagement.",
+      "Our journey is driven by continuous learning, adaptation to emerging technologies, and a strong belief in building solutions that stand the test of time."
+    ]),
+    image: same("https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80"),
+  },
+
+  ourVision: {
+    badge: same("Our Vision"),
+    headline: same("Our vision is to become a trusted technology partner for businesses worldwide by delivering innovative, scalable, and future-ready software solutions."),
+    subtitle: same("We aim to:"),
+    items: same([
+      "Empower businesses through intelligent and efficient digital systems",
+      "Set benchmarks in software quality, performance, and reliability",
+      "Continuously evolve with emerging technologies and industry demands",
+      "Build long-term partnerships based on trust, transparency, and results",
+    ]),
+  },
+
   howItWorks: {
     badge: same("Delivery Process"),
     headline1: same("From idea to launch in "),
@@ -151,6 +174,32 @@ export const translations = {
         title: "Growth-Stage Startups",
         example: "MVP-to-scale architecture and full-cycle product engineering support.",
         result: "Faster go-to-market",
+      },
+    ]),
+  },
+
+  meetOurFounder: {
+    badge: same("Meet Our Founder"),
+    name: same("Atul Nagane"),
+    title: same("Founder & Chief Executive Officer"),
+    intro: same("serves as the Founder & Chief Executive Officer of Softtrades Technology Pvt Ltd, bringing strong expertise in software development, system architecture, and scalable technology solutions. With a clear vision for building high-performance digital systems, he has been instrumental in shaping the company's growth and technical direction."),
+    expertiseTitle: same("Core Expertise & Impact"),
+    expertise: same([
+      {
+        title: "Strategic Leadership",
+        description: "Drives the company's vision by leading cross-functional teams to deliver scalable, business-centric software solutions across multiple domains.",
+      },
+      {
+        title: "Technical Excellence",
+        description: "Possesses deep expertise in modern technologies, enabling the development of high-performance applications with a focus on reliability, security, and scalability.",
+      },
+      {
+        title: "Operational Efficiency",
+        description: "Ensures streamlined execution of projects with a strong emphasis on quality, timely delivery, and long-term maintainability.",
+      },
+      {
+        title: "Client-Centric Approach",
+        description: "Builds strong relationships with clients by understanding their business challenges and delivering solutions aligned with their goals.",
       },
     ]),
   },
