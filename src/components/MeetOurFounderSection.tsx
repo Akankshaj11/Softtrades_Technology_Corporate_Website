@@ -21,7 +21,7 @@ const MeetOurFounderSection = () => {
             
             {/* Image */}
             <div
-              className={`overflow-hidden rounded-3xl border border-border/60 bg-card shadow-sm opacity-0 md:-mt-4 ${
+              className={`mx-auto w-full max-w-[300px] overflow-hidden rounded-3xl border border-border/60 bg-card shadow-sm opacity-0 md:mx-0 md:-mt-4 ${
                 isVisible ? "animate-fade-up" : ""
               }`}
               style={{ animationDelay: "0.12s" }}
@@ -29,7 +29,7 @@ const MeetOurFounderSection = () => {
               <img
                 src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=900&q=80"
                 alt="Softtrades founder portrait"
-                className="h-[300px] w-[300px] object-cover md:h-[300px]"
+                className="aspect-square w-full object-cover md:h-[300px] md:w-[300px]"
               />
             </div>
 
