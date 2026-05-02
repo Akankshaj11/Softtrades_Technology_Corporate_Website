@@ -17,11 +17,11 @@ const ProjectCard = ({ project }: { project: any }) => {
   return (
     <article className="h-full overflow-hidden rounded-[2rem] border border-border/60 bg-card/90 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
       <div className="grid h-full gap-0 md:grid-cols-[0.95fr_1.05fr]">
-        <div className="relative w-full overflow-hidden bg-muted md:min-h-[320px] max-md:aspect-[4/3] max-sm:aspect-[16/10]">
+        <div className="relative w-full overflow-hidden bg-muted md:min-h-[320px] max-md:flex max-md:items-center max-md:justify-center max-md:aspect-[6/5] max-sm:aspect-[16/10] max-md:p-1">
           <img
             src={images[index]}
             alt={project.title}
-            className="h-full w-full max-md:object-cover md:absolute md:inset-0 md:object-cover"
+            className="h-full w-full max-md:object-contain md:absolute md:inset-0 md:object-cover"
           />
           <div className="absolute left-4 top-4 rounded-full bg-background/90 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-primary shadow-sm backdrop-blur">
             {project.tag}
