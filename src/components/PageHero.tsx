@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import heroVideo from "@/assets/hero_vdo.mp4";
 
 type HeroStat = {
   value: string;
@@ -36,13 +37,25 @@ const PageHero = ({
   reverse = false,
 }: PageHeroProps) => {
   return (
-    <section className="relative overflow-hidden px-4 pt-28 pb-20">
+    <section className="relative overflow-hidden px-4" style={{ minHeight: "100vh" }}>
       <div className="absolute inset-0 pointer-events-none">
+        <video
+          className="absolute inset-0 w-full h-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+          poster={image}
+        >
+          <source src={heroVideo} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-white/55" />
         <div className="absolute -top-20 -right-16 h-72 w-72 rounded-full bg-primary/10 blur-3xl animate-blob" />
         <div className="absolute bottom-0 left-0 h-80 w-80 rounded-full bg-secondary/80 blur-3xl animate-blob" style={{ animationDelay: "2s" }} />
       </div>
 
-      <div className={`relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 ${reverse ? "lg:[&>*:first-child]:order-2" : ""}`}>
+      <div className={`relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 ${reverse ? "lg:[&>*:first-child]:order-2" : ""}`} style={{ minHeight: "100vh" }}>
         <div className="space-y-8">
           <div className="inline-flex items-center rounded-full border border-primary/15 bg-primary/5 px-4 py-2 text-sm font-semibold text-primary shadow-sm animate-fade-in">
             {eyebrow}

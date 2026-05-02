@@ -36,7 +36,7 @@ const ClientRatingsSection = () => {
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 items-center -ml-50 lg:-ml-20">
           {/* Left Side - Logo and Rating */}
-          <div className={`flex flex-col items-center justify-center text-center bg-accent rounded-lg p-8 shadow-md ${
+          <div className={`flex flex-col items-center justify-center text-center gradient-primary-bg text-primary-foreground rounded-lg p-8 shadow-md ${
             isInView ? "animate-slideUp" : "opacity-0"
           }`} style={{ animationDelay: isInView ? "0.15s" : undefined }}>
             <img
@@ -48,13 +48,13 @@ const ClientRatingsSection = () => {
             
             <div className={`mb-6 flex items-center justify-center gap-20 ${isInView ? "animate-scaleIn" : "opacity-0"}`} style={{ animationDelay: isInView ? "0.35s" : undefined }}>
               <div>
-                <div className="text-5xl font-black text-white mb-2">4.9/5</div>
-                <p className="text-white text-sm">Average Client Rating</p>
+                <div className="text-5xl font-black text-primary-foreground mb-2">4.9/5</div>
+                <p className="text-primary-foreground text-sm">Average Client Rating</p>
               </div>
 
               <div className="text-left">
-                <div className="text-5xl font-black text-white mb-2">100%</div>
-                <p className="text-white text-sm">Follow-up Rate</p>
+                <div className="text-5xl font-black text-primary-foreground mb-2">100%</div>
+                <p className="text-primary-foreground text-sm">Follow-up Rate</p>
               </div>
             </div>
 

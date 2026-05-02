@@ -172,19 +172,19 @@ export const projectCards = [
 export const reviews = [
   {
     name: "Kaushal Tolani",
-    // company: "FinEdge Markets",
+    company: "FinEdge Markets",
     rating: 5,
     quote: "The team kept delivery predictable, transparent, and technically sound from the first workshop to launch.",
   },
   {
     name: "Mahesh Tad",
-    // company: "AgroPulse Systems",
+    company: "AgroPulse Systems",
     rating: 5,
     quote: "We got a polished product and practical communication. Every milestone was easy to track and approve.",
   },
   {
     name: "Kavita Rao",
-    // company: "TradeCore Studio",
+    company: "TradeCore Studio",
     rating: 4,
     quote: "Softtrades handled both the engineering and the presentation layer like a mature product team.",
   },

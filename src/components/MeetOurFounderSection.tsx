@@ -12,8 +12,8 @@ const MeetOurFounderSection = () => {
   const t = translations.meetOurFounder;
 
   return (
-    <section id="meet-founder" className="py-28 px-4 bg-muted/40">
-      <div ref={ref} className="max-w-5xl mx-auto">
+    <section id="meet-founder" className="py-8 px-4 bg-muted/40">
+      <div ref={ref} className="max-w-7xl mx-auto">
         <div className="space-y-12">
           
           {/* Top Section */}

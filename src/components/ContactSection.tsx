@@ -2,14 +2,45 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { useState } from "react";
 import { Send, Mail, MessageCircle, PhoneCall, MapPinned } from "lucide-react";
 
+const contactApiUrl = import.meta.env.VITE_CONTACT_API_URL ?? "http://localhost:8000/api/contact";
+
 const ContactSection = () => {
   const { ref, isVisible } = useScrollAnimation();
   const [submitted, setSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
+    const form = e.currentTarget;
+    setErrorMessage("");
+    setIsSending(true);
+
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
+
+    try {
+      const response = await fetch(contactApiUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        const result = (await response.json().catch(() => null)) as { error?: string } | null;
+        throw new Error(result?.error || "Unable to send your message right now.");
+      }
+
+      setSubmitted(true);
+  form.reset();
+      setTimeout(() => setSubmitted(false), 3000);
+    } catch (sendError) {
+      setErrorMessage(sendError instanceof Error ? sendError.message : "Unable to send your message right now.");
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -96,32 +127,40 @@ const ContactSection = () => {
         >
           <input
             type="text"
+            name="name"
             placeholder="Your Name"
             required
             className="w-full px-5 py-3.5 rounded-xl bg-secondary/60 border border-border focus:outline-none focus:ring-2 focus:ring-accent/30 transition-all text-sm text-foreground placeholder:text-foreground/60"
           />
           <input
             type="email"
+            name="email"
             placeholder="Work Email"
             required
             className="w-full px-5 py-3.5 rounded-xl bg-secondary/60 border border-border focus:outline-none focus:ring-2 focus:ring-accent/30 transition-all text-sm text-foreground placeholder:text-foreground/60"
           />
           <input
             type="text"
+            name="company"
             placeholder="Company / Project Name"
             className="w-full px-5 py-3.5 rounded-xl bg-secondary/60 border border-border focus:outline-none focus:ring-2 focus:ring-accent/30 transition-all text-sm text-foreground placeholder:text-foreground/60"
           />
           <textarea
             rows={4}
+            name="message"
             placeholder="Briefly describe the challenge, timeline, and what success looks like."
             className="w-full px-5 py-3.5 rounded-xl bg-secondary/60 border border-border focus:outline-none focus:ring-2 focus:ring-accent/30 transition-all resize-none text-sm text-foreground placeholder:text-foreground/60"
           />
+          {errorMessage ? <p className="text-sm font-medium text-red-500">{errorMessage}</p> : null}
           <button
             type="submit"
+            disabled={isSending}
             className="w-full gradient-primary-bg text-primary-foreground font-semibold py-4 rounded-xl text-base shadow-lg shadow-primary/20 hover:opacity-95 hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2"
           >
             {submitted ? (
               "Thank you! ✓"
+            ) : isSending ? (
+              "Sending..."
             ) : (
               <>
                 Send Message <Send className="w-4 h-4" />

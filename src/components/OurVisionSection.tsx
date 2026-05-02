@@ -7,8 +7,8 @@ const OurVisionSection = () => {
   const t = translations.ourVision;
 
   return (
-    <section id="our-vision" className="py-28 px-4">
-      <div ref={ref} className="max-w-5xl mx-auto">
+    <section id="our-vision" className="py-8 px-4">
+      <div ref={ref} className="max-w-7xl mx-auto">
         <div className="mb-12">
           <span
             className={`inline-block text-sm font-semibold text-primary uppercase tracking-wider mb-3 opacity-0 ${

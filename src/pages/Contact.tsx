@@ -2,14 +2,16 @@ import SiteShell from "@/components/SiteShell";
 import ContactSection from "@/components/ContactSection";
 import CTASection from "@/components/CTASection";
 import { contactMethods } from "@/content/siteData";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const Contact = () => {
+  const { ref, isVisible } = useScrollAnimation();
   return (
     <SiteShell>
       {/* Custom Hero for Contact Page */}
-      <section className="px-4 pt-24 pb-12 bg-secondary/50">
+      <section ref={ref} className="px-4 pt-24 pb-12 mt-12 bg-secondary/50">
         <div className="mx-auto max-w-7xl">
-          <div className="text-center space-y-6">
+          <div className={`text-center space-y-6 opacity-0 ${isVisible ? "animate-fade-up" : ""}`}>
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary mb-2">Get in Touch</p>
               <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground">Let's Talk About Your Project</h1>

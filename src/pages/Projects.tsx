@@ -3,6 +3,7 @@ import ProductHighlightsSection from "@/components/ProductHighlightsSection";
 import { projectCards } from "@/content/siteData";
 import laptopTradingImg from "@/assets/laptop_trading.png";
 import { useState } from "react";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const ProjectCard = ({ project }: { project: any }) => {
   const images = "images" in project ? (project as any).images : [(project as any).image];
@@ -73,21 +74,22 @@ const ProjectCard = ({ project }: { project: any }) => {
 };
 
 const Projects = () => {
+  const { ref, isVisible } = useScrollAnimation();
   return (
     <SiteShell>
       {/* Custom Hero for Projects Page */}
-      <section className="px-4 pt-24 pb-12 bg-primary/5">
+      <section ref={ref} className="px-4 pt-24 pb-12 mt-12 bg-primary/5">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-12 md:grid-cols-2 items-center">
-            <div className="overflow-hidden rounded-2xl">
+            <div className={`overflow-hidden rounded-2xl opacity-0 ${isVisible ? "animate-fade-up" : ""}`} style={{ animationDelay: "0.05s" }}>
               <img src={laptopTradingImg} alt="Project showcase" className="w-full h-full object-cover" />
             </div>
-            <div className="space-y-6">
+            <div className={`space-y-6 opacity-0 ${isVisible ? "animate-fade-up" : ""}`} style={{ animationDelay: "0.12s" }}>
               <div>
                 <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary mb-2">Our Work</p>
                 <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground">Delivery Snapshots & Case Studies</h1>
               </div>
-              <p className="text-lg text-muted-foreground leading-relaxed">The project gallery combines polished images, dashboard frames, and demo reels to showcase the breadth of our work and the quality we consistently deliver.</p>
+              <p className="text-lg text-muted-foreground leading-relaxed">The project gallery combines polished images & dashboard frames to showcase the breadth of our work and the quality we consistently deliver.</p>
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="h-2 w-2 rounded-full bg-primary"></div>
