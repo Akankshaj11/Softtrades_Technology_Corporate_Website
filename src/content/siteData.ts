@@ -134,8 +134,8 @@ export const projectCards = [
   {
     title: "Softtrades - Automated Trading Platform",
     description: "A fully automated trading ecosystem designed for precision, consistency, and real-time execution.",
-    images: [softtrades1, softtrades2, softtrades5, softtrades6, softtrades7, softtrades8, softtrades9, softtrades10],
-    initialIndex: 7,
+    images: [softtrades8, softtrades1, softtrades2, softtrades5, softtrades6, softtrades7, softtrades9, softtrades10],
+    initialIndex: 0,
     tag: "Website",
     metrics: ["25+ active traders", "99.9% uptime", "80% win ratio"],
     details: "Built with a clean, high-performance architecture and intelligent automation, delivering a seamless and professional trading experience.",
@@ -172,19 +172,19 @@ export const projectCards = [
 export const reviews = [
   {
     name: "Kaushal Tolani",
-    // company: "FinEdge Markets",
+    company: "FinEdge Markets",
     rating: 5,
     quote: "The team kept delivery predictable, transparent, and technically sound from the first workshop to launch.",
   },
   {
     name: "Mahesh Tad",
-    // company: "AgroPulse Systems",
+    company: "AgroPulse Systems",
     rating: 5,
     quote: "We got a polished product and practical communication. Every milestone was easy to track and approve.",
   },
   {
     name: "Kavita Rao",
-    // company: "TradeCore Studio",
+    company: "TradeCore Studio",
     rating: 4,
     quote: "Softtrades handled both the engineering and the presentation layer like a mature product team.",
   },

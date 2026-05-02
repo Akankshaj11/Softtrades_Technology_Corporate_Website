@@ -1,14 +1,16 @@
 import SiteShell from "@/components/SiteShell";
 import ProblemSolutionSection from "@/components/ProblemSolutionSection";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const Teams = () => {
+  const { ref, isVisible } = useScrollAnimation();
   return (
     <SiteShell>
       {/* Custom Hero for Teams Page */}
-      <section className="px-4 pt-24 pb-12">
+      <section ref={ref} className="px-4 pt-24 pb-12 mt-12">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-12 md:grid-cols-2 items-center">
-            <div className="space-y-6">
+            <div className={`space-y-6 opacity-0 ${isVisible ? "animate-fade-up" : ""}`}>
               <div>
                 <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary mb-2">Leadership</p>
                 <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground">The Softtrades Team</h1>
@@ -33,7 +35,7 @@ const Teams = () => {
                 </div>
               </div>
             </div>
-            <div className="overflow-hidden rounded-2xl">
+            <div className={`overflow-hidden rounded-2xl opacity-0 ${isVisible ? "animate-fade-up" : ""}`} style={{ animationDelay: "0.12s" }}>
               <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&q=80" alt="Softtrades team" className="w-full h-full object-cover" />
             </div>
           </div>

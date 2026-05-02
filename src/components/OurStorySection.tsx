@@ -6,7 +6,7 @@ const OurStorySection = () => {
   const t = translations.ourStory;
 
   return (
-    <section id="our-story" className="py-28 px-4 bg-muted/40">
+    <section id="our-story" className="py-12 px-4 bg-muted/40">
       <div ref={ref} className="max-w-7xl mx-auto">
         <div className="grid gap-12 md:grid-cols-2 items-center">
           {/* Right: Image */}

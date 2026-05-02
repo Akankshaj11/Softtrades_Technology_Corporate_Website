@@ -3,25 +3,25 @@ import ProductHighlightsSection from "@/components/ProductHighlightsSection";
 import { projectCards } from "@/content/siteData";
 import laptopTradingImg from "@/assets/laptop_trading.png";
 import { useState } from "react";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const ProjectCard = ({ project }: { project: any }) => {
   const images = "images" in project ? (project as any).images : [(project as any).image];
   const initialIndex = (project as any).initialIndex || 0;
   const [index, setIndex] = useState(initialIndex);
   const len = images.length;
-  const isTightImageCard = /Matoshri|Incomax/i.test(project.title);
 
   const prev = () => setIndex((i) => (i - 1 + len) % len);
   const next = () => setIndex((i) => (i + 1) % len);
 
   return (
     <article className="h-full overflow-hidden rounded-[2rem] border border-border/60 bg-card/90 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-      <div className={`grid h-full gap-0 md:grid-cols-[0.95fr_1.05fr] ${isTightImageCard ? "md:items-start" : ""}`}>
-        <div className={`relative h-full overflow-hidden bg-muted ${isTightImageCard ? "min-h-[200px]" : "min-h-[320px]"}`}>
+      <div className="grid h-full gap-0 md:grid-cols-[0.95fr_1.05fr]">
+        <div className="relative w-full overflow-hidden bg-muted md:min-h-[320px] max-md:flex max-md:items-center max-md:justify-center max-md:aspect-[6/5] max-sm:aspect-[16/10] max-md:p-1">
           <img
             src={images[index]}
             alt={project.title}
-            className={`absolute inset-0 h-full w-full ${isTightImageCard ? "object-contain object-top scale-[1.06] origin-top" : "object-cover"}`}
+            className="h-full w-full max-md:object-contain md:absolute md:inset-0 md:object-cover"
           />
           <div className="absolute left-4 top-4 rounded-full bg-background/90 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-primary shadow-sm backdrop-blur">
             {project.tag}
@@ -73,21 +73,22 @@ const ProjectCard = ({ project }: { project: any }) => {
 };
 
 const Projects = () => {
+  const { ref, isVisible } = useScrollAnimation();
   return (
     <SiteShell>
       {/* Custom Hero for Projects Page */}
-      <section className="px-4 pt-24 pb-12 bg-primary/5">
+      <section ref={ref} className="px-4 pt-24 pb-12 mt-12 bg-primary/5">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-12 md:grid-cols-2 items-center">
-            <div className="overflow-hidden rounded-2xl">
+            <div className={`relative overflow-hidden rounded-2xl opacity-0 ${isVisible ? "animate-fade-up" : ""}`} style={{ animationDelay: "0.05s" }}>
               <img src={laptopTradingImg} alt="Project showcase" className="w-full h-full object-cover" />
             </div>
-            <div className="space-y-6">
+            <div className={`space-y-6 opacity-0 ${isVisible ? "animate-fade-up" : ""}`} style={{ animationDelay: "0.12s" }}>
               <div>
                 <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary mb-2">Our Work</p>
                 <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground">Delivery Snapshots & Case Studies</h1>
               </div>
-              <p className="text-lg text-muted-foreground leading-relaxed">The project gallery combines polished images, dashboard frames, and demo reels to showcase the breadth of our work and the quality we consistently deliver.</p>
+              <p className="text-lg text-muted-foreground leading-relaxed">The project gallery combines polished images & dashboard frames to showcase the breadth of our work and the quality we consistently deliver.</p>
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="h-2 w-2 rounded-full bg-primary"></div>

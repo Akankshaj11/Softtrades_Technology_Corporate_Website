@@ -3,6 +3,7 @@ import PageHero from "@/components/PageHero";
 import WhyChooseUsSection from "@/components/WhyChooseUsSection";
 import WhyClientsTrustUs from "@/components/WhyClientsTrustUs";
 import { testimonials, processSteps, technologyStack } from "@/content/siteData";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { FaAws } from "react-icons/fa6";
@@ -38,9 +39,15 @@ const iconMap: Record<string, React.ComponentType<{ size?: number; className?: s
 
 const Index = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const isMobile = useIsMobile();
+  const totalSlides = isMobile ? Math.max(1, processSteps.length) : Math.max(1, processSteps.length - 2);
+  const slideWidth = isMobile ? 100 : 100 / 3;
 
   useEffect(() => {
-    const totalSlides = Math.max(1, processSteps.length - 2); // Show 3 cards at a time
+    setCurrentSlide((prev) => Math.min(prev, totalSlides - 1));
+  }, [totalSlides]);
+
+  useEffect(() => {
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % totalSlides);
     }, 5000); // Change slide every 5 seconds
@@ -54,7 +61,6 @@ const Index = () => {
         title="Delivering Scalable Software Solutions for Modern Businesses"
         description="We design and develop high-performance web, mobile, and enterprise applications that help organizations operate efficiently, adapt quickly, and grow sustainably."
         image="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80"
-        imageAlt="Corporate dashboard hero collage"
         stats={[
           { value: "120+", label: "projects delivered" },
           { value: "4.9/5", label: "client rating" },
@@ -78,20 +84,18 @@ const Index = () => {
           
           {/* Carousel Container */}
           <div className="relative overflow-hidden">
-            <div className="flex transition-transform duration-500 ease-in-out" style={{ transform: `translateX(-${currentSlide * 33.333}%)` }}>
+            <div className="flex transition-transform duration-500 ease-in-out" style={{ transform: `translateX(-${currentSlide * slideWidth}%)` }}>
               {processSteps.map((step, index) => (
-                <div key={index} className="min-w-[31%] flex justify-center px-2">
+                <div key={index} className="min-w-full px-1.5 sm:min-w-[33.333333%] sm:flex sm:justify-center sm:px-2">
                   <div className="w-full rounded-lg bg-card p-8 shadow-sm border border-border/50">
-                    <div className="flex gap-6">
-                      <div className="flex-shrink-0">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-lg">
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3 sm:gap-4">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-base sm:h-12 sm:w-12 sm:text-lg">
                           {step.number}
                         </div>
+                        <h3 className="text-base font-bold text-foreground sm:text-lg">{step.title}</h3>
                       </div>
-                      <div className="flex-1">
-                        <h3 className="text-lg font-bold text-foreground">{step.title}</h3>
-                        <p className="text-muted-foreground text-sm">{step.description}</p>
-                      </div>
+                      <p className="text-sm text-muted-foreground">{step.description}</p>
                     </div>
                   </div>
                 </div>
@@ -100,7 +104,7 @@ const Index = () => {
 
             {/* Carousel Indicators */}
             <div className="mt-8 flex justify-center gap-2">
-              {Array.from({ length: Math.max(1, processSteps.length - 2) }).map((_, index) => (
+              {Array.from({ length: totalSlides }).map((_, index) => (
                 <button
                   key={index}
                   onClick={() => setCurrentSlide(index)}

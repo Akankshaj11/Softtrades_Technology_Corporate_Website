@@ -25,7 +25,7 @@ const Navbar = () => {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-accent text-accent-foreground shadow-md">
-      <div className="max-w-7xl mx-auto px-2 py-4 flex items-center justify-between">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
         <Link to="/" className="flex items-center -ml-1">
           <img
             src={softtradesLogo}
@@ -62,13 +62,13 @@ const Navbar = () => {
       </div>
 
       {open && (
-        <div className="md:hidden bg-accent/95 backdrop-blur-xl border-t border-accent-foreground/10 px-6 py-4 space-y-3">
+        <div className="md:hidden space-y-3 border-t border-accent-foreground/10 bg-accent/95 px-4 py-4 backdrop-blur-xl">
           {links.map((l) => (
             <NavLink key={l.href} to={l.href} onClick={() => setOpen(false)} className="block text-accent-foreground font-medium py-2" activeClassName="text-primary">
               {l.label}
             </NavLink>
           ))}
-          <Link to="/contact" onClick={() => setOpen(false)} className="block text-center bg-primary text-primary-foreground font-semibold py-3 rounded-full">
+          <Link to="/contact" onClick={() => setOpen(false)} className="inline-flex w-fit items-center justify-start bg-primary text-primary-foreground font-semibold py-3 px-5 rounded-full">
             Contact Us
           </Link>
         </div>
