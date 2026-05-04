@@ -1,0 +1,77 @@
+[
+  {
+    "_id": "69f860898594f945dd3538fc",
+    "title": "Engineer",
+    "description": "Build and maintain scalable APIs.",
+    "experienceLevels": [
+      "Experienced"
+    ],
+    "locations": [
+      "Bangalore"
+    ],
+    "workMode": "Hybrid",
+    "jobType": "Full-time",
+    "rolesAndResponsibilities": "Design APIs\nOptimize performance\nCode reviews",
+    "skills": [
+      "Node.js",
+      "Python",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "openings": 1,
+    "applicationDeadline": "2026-06-12T00:00:00+00:00",
+    "isActive": true,
+    "createdAt": "2026-05-04T09:02:01.983886+00:00",
+    "updatedAt": "2026-05-04T09:02:01.983886+00:00"
+  },
+  {
+    "_id": "69f861258594f945dd353900",
+    "title": "Engineer",
+    "description": "Build and maintain scalable APIs.",
+    "experienceLevels": [
+      "Experienced"
+    ],
+    "locations": [
+      "Bangalore"
+    ],
+    "workMode": "Hybrid",
+    "jobType": "Full-time",
+    "rolesAndResponsibilities": "Design APIs\nOptimize performance\nCode reviews",
+    "skills": [
+      "Node.js",
+      "Python",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "openings": 1,
+    "applicationDeadline": "2026-06-13T00:00:00+00:00",
+    "isActive": true,
+    "createdAt": "2026-05-04T09:04:37.850789+00:00",
+    "updatedAt": "2026-05-04T09:04:37.850789+00:00"
+  },
+  {
+    "_id": "69f88614103c0db9b3d257d9",
+    "title": "Engineer",
+    "description": "Build and maintain scalable APIs.",
+    "experienceLevels": [
+      "Experienced"
+    ],
+    "locations": [
+      "Bangalore"
+    ],
+    "workMode": "Hybrid",
+    "jobType": "Full-time",
+    "rolesAndResponsibilities": "Design APIs\nOptimize performance\nCode reviews",
+    "skills": [
+      "Node.js",
+      "Python",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "openings": 1,
+    "applicationDeadline": "2026-06-13T00:00:00+00:00",
+    "isActive": true,
+    "createdAt": "2026-05-04T11:42:12.832670+00:00",
+    "updatedAt": "2026-05-04T11:42:12.832670+00:00"
+  }
+]

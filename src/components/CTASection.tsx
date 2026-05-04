@@ -34,7 +34,7 @@ const CTASection = () => {
             </p>
 
             <div className="flex justify-center">
-              <Link to="/contact" className="bg-primary-foreground text-primary font-bold px-10 py-4 rounded-full text-lg hover:scale-[1.03] transition-transform duration-300 shadow-lg flex items-center gap-2 mx-auto">
+              <Link to="/careers" className="bg-primary-foreground text-primary font-bold px-10 py-4 rounded-full text-lg hover:scale-[1.03] transition-transform duration-300 shadow-lg flex items-center gap-2 mx-auto">
                   {t.button.en}
                   <ArrowRight className="w-5 h-5" />
               </Link>
