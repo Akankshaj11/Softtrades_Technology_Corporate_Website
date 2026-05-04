@@ -1,26 +1,28 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import founderimg from "@/assets/founder_img.png";
+import teammate1 from "@/assets/teammate1.jpg";
 
 const teamMembers = [
   {
     name: "Atul Nagane",
     designation: "Founder & Strategy Director",
-    photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
+    photo: founderimg,
     summary: "Leads product vision, client consulting, and long-term solution strategy across finance and enterprise software.",
   },
   {
     name: "Akanksha Jedhe",
     designation: "Full Stack Developer",
-    photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80",
+    photo: teammate1,
     summary: "Drives architecture, delivery systems, and engineering quality across web platforms and custom software builds.",
   },
-  {
-    name: "Rohan Deshmukh",
-    designation: "Lead Quant & Automation Architect",
-    photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
-    summary: "Designs algo trading, forex automation, and real-time data workflows with a focus on reliability and speed.",
-  },
+  // {
+  //   name: "Rohan Deshmukh",
+  //   designation: "Lead Quant & Automation Architect",
+  //   photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
+  //   summary: "Designs algo trading, forex automation, and real-time data workflows with a focus on reliability and speed.",
+  // },
 ];
 
 const ProblemSolutionSection = () => {

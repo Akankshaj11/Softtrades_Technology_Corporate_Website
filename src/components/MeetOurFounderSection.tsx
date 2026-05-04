@@ -6,6 +6,7 @@
 
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { translations } from "@/i18n/translations";
+import  founderimg  from "@/assets/founder_img.png";
 
 const MeetOurFounderSection = () => {
   const { ref, isVisible } = useScrollAnimation();
@@ -27,7 +28,7 @@ const MeetOurFounderSection = () => {
               style={{ animationDelay: "0.12s" }}
             >
               <img
-                src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=900&q=80"
+                src={founderimg}
                 alt="Softtrades founder portrait"
                 className="aspect-square w-full object-cover md:h-[300px] md:w-[300px]"
               />

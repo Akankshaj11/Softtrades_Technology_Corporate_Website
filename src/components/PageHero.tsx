@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import heroVideo from "@/assets/hero_vdo.mp4";
+import heroVideo from "@/assets/hero_vdo.webm";
 
 type HeroStat = {
   value: string;
@@ -22,6 +22,7 @@ type PageHeroProps = {
     href: string;
   };
   reverse?: boolean;
+  showVideo?: boolean;
 };
 
 const PageHero = ({
@@ -33,6 +34,7 @@ const PageHero = ({
   primaryCta,
   secondaryCta,
   reverse = false,
+  showVideo = true,
 }: PageHeroProps) => {
   const titleParts = title.split("Businesses");
   const hasBusinessesWord = titleParts.length > 1;
@@ -40,17 +42,21 @@ const PageHero = ({
   return (
     <section className="relative overflow-hidden overflow-x-hidden px-4" style={{ minHeight: "100vh" }}>
       <div className="absolute inset-0 pointer-events-none">
-        <video
-          className="absolute inset-0 w-full h-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
-          poster={image}
-        >
-          <source src={heroVideo} type="video/mp4" />
-        </video>
+        {showVideo ? (
+          <video
+            className="absolute inset-0 w-full h-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
+            poster={image}
+          >
+            <source src={heroVideo} type="video/mp4" />
+          </video>
+        ) : (
+          <img src={image} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+        )}
         <div className="absolute inset-0 bg-black/60" />
         <div className="absolute -top-20 -right-16 h-72 w-72 rounded-full bg-primary/10 blur-3xl animate-blob" />
         <div className="absolute bottom-0 left-0 h-80 w-80 rounded-full bg-black/10 blur-3xl animate-blob" style={{ animationDelay: "2s" }} />

@@ -148,6 +148,7 @@ const ContactSection = () => {
           <textarea
             rows={4}
             name="message"
+            required
             placeholder="Briefly describe the challenge, timeline, and what success looks like."
             className="w-full px-5 py-3.5 rounded-xl bg-secondary/60 border border-border focus:outline-none focus:ring-2 focus:ring-accent/30 transition-all resize-none text-sm text-foreground placeholder:text-foreground/60"
           />

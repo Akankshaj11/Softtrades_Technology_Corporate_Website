@@ -10,6 +10,8 @@ import Teams from "./pages/Teams.tsx";
 import About from "./pages/About.tsx";
 import Offerings from "./pages/Offerings.tsx";
 import Projects from "./pages/Projects.tsx";
+import Careers from "./pages/Careers.tsx";
+import AddJob from "./pages/AddJob.tsx";
 import Reviews from "./pages/Reviews.tsx";
 import Contact from "./pages/Contact.tsx";
 import NotFound from "./pages/NotFound.tsx";
@@ -98,6 +100,8 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/teams" element={<Teams />} />
           <Route path="/about" element={<About />} />
+          <Route path="/careers" element={<Careers />} />
+          <Route path="/admin/add-job" element={<AddJob />} />
           <Route path="/offerings" element={<Offerings />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/reviews" element={<Reviews />} />

@@ -30,6 +30,8 @@ import matoshri5 from "@/assets/matoshri5.jpeg";
 import incomax1 from "@/assets/incomax1.jpeg";
 import incomax2 from "@/assets/incomax2.jpeg";
 import incomax3 from "@/assets/incomax3.jpeg";
+import founderimg from "@/assets/founder_img.png";
+import teammate1 from "@/assets/teammate1.jpg";
 
 export const navigation = [
   { label: "Home", href: "/" },
@@ -45,7 +47,7 @@ export const homeCards = [
     title: "Teams",
     description: "Meet the named leaders, specialists, and delivery squads behind every project.",
     href: "/teams",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80",
+    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=80",
     accent: "Leadership and delivery",
   },
   {
@@ -107,21 +109,21 @@ export const teamMembers = [
   {
     name: "Atul Nagane",
     designation: "Founder & Strategy Director",
-    photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
+    photo: founderimg,
     summary: "Leads product vision, client consulting, and long-term solution strategy across finance and enterprise software.",
   },
   {
     name: "Akanksha Jedhe",
     designation: "Full Stack Developer",
-    photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80",
+    photo: teammate1,
     summary: "Drives architecture, delivery systems, and engineering quality across web platforms and custom software builds.",
   },
-  {
-    name: "Rohan Deshmukh",
-    designation: "Lead Quant & Automation Architect",
-    photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
-    summary: "Designs algo trading, forex automation, and real-time data workflows with a focus on reliability and speed.",
-  },
+  // {
+  //   name: "Rohan Deshmukh",
+  //   designation: "Lead Quant & Automation Architect",
+  //   photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
+  //   summary: "Designs algo trading, forex automation, and real-time data workflows with a focus on reliability and speed.",
+  // },
   {
     name: "Priya Mehta",
     designation: "Mobile & Experience Design Lead",
