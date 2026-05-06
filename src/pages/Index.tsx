@@ -62,9 +62,9 @@ const Index = () => {
         description="We design and develop high-performance web, mobile, and enterprise applications that help organizations operate efficiently, adapt quickly, and grow sustainably."
         image="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80"
         stats={[
-          { value: "120+", label: "projects delivered" },
+          { value: "5+", label: "projects delivered" },
           { value: "4.9/5", label: "client rating" },
-          { value: "10+", label: "business domains" },
+          { value: "10+", label: "technical domains" },
         ]}
         primaryCta={{ label: "Our Services", href: "/offerings" }}
         secondaryCta={{ label: "View Projects", href: "/projects" }}

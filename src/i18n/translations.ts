@@ -96,7 +96,7 @@ export const translations = {
     headline: same("Softtrades Technology was founded with a clear vision — to bridge the gap between complex business challenges and effective technological solutions."),
     paragraphs: same([
       "What began as a focused initiative to build high-performance systems has evolved into a full-scale software development company serving multiple domains, including trading, enterprise applications, and digital platforms.",
-      "Over time, we have successfully delivered 120+ projects, consistently maintaining high client satisfaction by prioritizing reliability, performance, and transparency in every engagement.",
+      "Over time, we have successfully delivered 5+ projects, consistently maintaining high client satisfaction by prioritizing reliability, performance, and transparency in every engagement.",
       "Our journey is driven by continuous learning, adaptation to emerging technologies, and a strong belief in building solutions that stand the test of time."
     ]),
     image: same("https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80"),

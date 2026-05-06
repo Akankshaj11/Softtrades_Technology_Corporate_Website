@@ -31,7 +31,7 @@ const Teams = () => {
                 </div>
                 <div className="rounded-lg bg-primary/10 p-4">
                   <div className="text-2xl font-bold text-primary">10+</div>
-                  <div className="text-sm text-muted-foreground">years combined</div>
+                  <div className="text-sm text-muted-foreground">years experience</div>
                 </div>
               </div>
             </div>

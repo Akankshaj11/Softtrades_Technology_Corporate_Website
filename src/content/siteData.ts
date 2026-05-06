@@ -108,7 +108,7 @@ export const whyChooseUs = [
 export const teamMembers = [
   {
     name: "Atul Nagane",
-    designation: "Founder & Strategy Director",
+    designation: "CEO",
     photo: founderimg,
     summary: "Leads product vision, client consulting, and long-term solution strategy across finance and enterprise software.",
   },
