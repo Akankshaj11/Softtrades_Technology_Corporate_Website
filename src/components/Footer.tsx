@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
-import { FaLinkedinIn, FaInstagram, FaXTwitter, FaYoutube } from "react-icons/fa6";
+import { FaLinkedinIn, FaInstagram } from "react-icons/fa6";
 import { softtradesLogo } from "@/lib/branding";
 
 const socialLinks = [
-  { label: "LinkedIn", icon: FaLinkedinIn },
-  { label: "Instagram", icon: FaInstagram },
-  { label: "X", icon: FaXTwitter },
-  { label: "YouTube", icon: FaYoutube },
+  { label: "LinkedIn", icon: FaLinkedinIn, href: "https://www.linkedin.com/company/softtrades-technology/?originalSubdomain=in" },
+  { label: "Instagram", icon: FaInstagram, href: "https://www.instagram.com/softtrades_technology?igsh=MTJxaGMxczJ5czF2aA==" },
+  // { label: "X", icon: FaXTwitter },
+  // { label: "YouTube", icon: FaYoutube },
 ];
 
 const quickLinks = [
@@ -77,14 +77,17 @@ const Footer = () => (
           {socialLinks.map((social) => {
             const Icon = social.icon;
             return (
-              <span
+              <a
                 key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-accent-foreground/15 bg-accent-foreground/5 text-accent-foreground/80 transition-colors hover:bg-accent-foreground hover:text-accent"
                 title={social.label}
                 aria-label={social.label}
               >
                 <Icon className="h-4 w-4" />
-              </span>
+              </a>
             );
           })}
         </div>
