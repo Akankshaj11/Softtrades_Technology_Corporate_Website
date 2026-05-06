@@ -1,14 +1,21 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Send, Mail, MessageCircle, PhoneCall, MapPinned } from "lucide-react";
-
-const contactApiUrl = import.meta.env.VITE_CONTACT_API_URL ?? "http://localhost:8000/api/contact";
+import emailjs from "@emailjs/browser";
 
 const ContactSection = () => {
   const { ref, isVisible } = useScrollAnimation();
   const [submitted, setSubmitted] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+
+  // Initialize EmailJS on component mount
+  useEffect(() => {
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+    if (publicKey) {
+      emailjs.init(publicKey);
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -17,24 +24,27 @@ const ContactSection = () => {
     setIsSending(true);
 
     const formData = new FormData(form);
-    const payload = Object.fromEntries(formData.entries());
+    const payload = Object.fromEntries(formData.entries()) as Record<string, string>;
 
     try {
-      const response = await fetch(contactApiUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 
-      if (!response.ok) {
-        const result = (await response.json().catch(() => null)) as { error?: string } | null;
-        throw new Error(result?.error || "Unable to send your message right now.");
+      if (!serviceId || !templateId) {
+        throw new Error("Email service is not configured properly.");
       }
 
+      await emailjs.send(serviceId, templateId, {
+        to_email: "support@softtrades.in",
+        from_name: payload.name,
+        from_email: payload.email,
+        company: payload.company || "Not provided",
+        message: payload.message,
+        reply_to: payload.email,
+      });
+
       setSubmitted(true);
-  form.reset();
+      form.reset();
       setTimeout(() => setSubmitted(false), 3000);
     } catch (sendError) {
       setErrorMessage(sendError instanceof Error ? sendError.message : "Unable to send your message right now.");

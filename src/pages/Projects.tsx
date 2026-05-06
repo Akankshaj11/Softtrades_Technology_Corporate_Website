@@ -88,8 +88,8 @@ const Projects = () => {
                 <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary mb-2">Our Work</p>
                 <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground">Delivery Snapshots & Case Studies</h1>
               </div>
-              <p className="text-lg text-muted-foreground leading-relaxed">The project gallery combines polished images & dashboard frames to showcase the breadth of our work and the quality we consistently deliver.</p>
-              <div className="space-y-3">
+              <p className="text-lg text-muted-foreground leading-relaxed">At Softtrades Technology, we take pride in developing scalable, reliable, and performance-driven software solutions tailored to unique business requirements. Our portfolio reflects our commitment to innovation, precision, and long-term client success across multiple industries. From enterprise platforms and trading systems to web and mobile applications, every project is built with a focus on quality, security, and user experience.</p>
+              {/* <div className="space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="h-2 w-2 rounded-full bg-primary"></div>
                   <span className="text-muted-foreground">40+ release cycles delivered</span>
@@ -102,7 +102,7 @@ const Projects = () => {
                   <div className="h-2 w-2 rounded-full bg-primary"></div>
                   <span className="text-muted-foreground">Interactive demo reel for pitches</span>
                 </div>
-              </div>
+              </div> */}
               <a href="#projects" className="inline-block bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">Explore Projects</a>
             </div>
           </div>
