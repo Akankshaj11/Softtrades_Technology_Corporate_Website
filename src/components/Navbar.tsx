@@ -7,10 +7,10 @@ import { softtradesLogo } from "@/lib/branding";
 const links = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Careers", href: "/careers" },
   { label: "Offerings", href: "/offerings" },
   { label: "Projects", href: "/projects" },
   { label: "Teams", href: "/teams" },
+  { label: "Careers", href: "/careers" },
   // { label: "Reviews", href: "/reviews" },
 ];
 
