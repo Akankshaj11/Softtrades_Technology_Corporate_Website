@@ -41,10 +41,16 @@ const ContactSection = () => {
 
     try {
       const templateParams = {
+        // Keep canonical keys and add common EmailJS aliases used by templates.
         name: payload.name,
         email: payload.email,
         company: payload.company || "",
         message: payload.message,
+        from_name: payload.name,
+        from_email: payload.email,
+        user_name: payload.name,
+        user_email: payload.email,
+        reply_to: payload.email,
       };
 
       await emailjs.send(serviceId, templateId, templateParams, publicKey);
