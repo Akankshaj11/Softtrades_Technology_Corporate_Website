@@ -1,9 +1,7 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Send, Mail, MessageCircle, PhoneCall, MapPinned } from "lucide-react";
-
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
-const apiUrl = (path: string) => `${API_BASE_URL}${path}`;
+import emailjs from "@emailjs/browser";
 
 const ContactSection = () => {
   const { ref, isVisible } = useScrollAnimation();
@@ -11,13 +9,16 @@ const ContactSection = () => {
   const [isSending, setIsSending] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
-  // EmailJS fallback kept for reference while SMTP is used through the backend.
-  // useEffect(() => {
-  //   const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-  //   if (publicKey) {
-  //     emailjs.init(publicKey);
-  //   }
-  // }, []);
+  useEffect(() => {
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+    if (publicKey) {
+      try {
+        emailjs.init(publicKey);
+      } catch (e) {
+        // ignore init errors; we'll still try send with explicit key
+      }
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -28,25 +29,25 @@ const ContactSection = () => {
     const formData = new FormData(form);
     const payload = Object.fromEntries(formData.entries()) as Record<string, string>;
 
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+
+    if (!publicKey || !serviceId || !templateId) {
+      setErrorMessage("EmailJS is not configured. Please check your environment variables.");
+      setIsSending(false);
+      return;
+    }
+
     try {
-      const response = await fetch(apiUrl("/api/contact"), {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          name: payload.name,
-          email: payload.email,
-          company: payload.company || "",
-          message: payload.message,
-        }),
-      });
+      const templateParams = {
+        name: payload.name,
+        email: payload.email,
+        company: payload.company || "",
+        message: payload.message,
+      };
 
-      const result = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        throw new Error(result.error || "Unable to send your message right now.");
-      }
+      await emailjs.send(serviceId, templateId, templateParams, publicKey);
 
       setSubmitted(true);
       form.reset();

@@ -2,13 +2,9 @@ from __future__ import annotations
 
 import json
 import os
-import smtplib
-import ssl
 from datetime import datetime, timezone
-from email.message import EmailMessage
 from functools import lru_cache
 from hmac import compare_digest
-from html import escape
 from pathlib import Path
 from typing import Any
 
@@ -24,7 +20,6 @@ app = Flask(__name__)
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(PROJECT_ROOT / ".env")
 
-DEFAULT_RECIPIENT = os.getenv("RECIPIENT_EMAIL", "support@softtrades.in")
 ADMIN_SECRET = os.getenv("ADMIN_SECRET", "")
 MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
 MONGO_DB_NAME = os.getenv("MONGO_DB_NAME", "softtrades")
@@ -102,107 +97,7 @@ def _normalize_local_job(job: dict[str, Any]) -> dict[str, Any]:
     return normalized
 
 
-# DEPRECATED: Email sending moved to frontend with EmailJS
-def _build_message(payload: dict[str, str]) -> EmailMessage:
-    name = payload.get("name", "")
-    email = payload.get("email", "")
-    company = payload.get("company", "")
-    message = payload.get("message", "")
-
-    if not name or not email or not message:
-        raise ValueError("name, email, and message are required")
-
-    recipient = os.getenv("RECIPIENT_EMAIL", DEFAULT_RECIPIENT)
-    sender_email = os.getenv("SMTP_FROM_EMAIL", os.getenv("SMTP_USER", email))
-    company_name = os.getenv("COMPANY_NAME", "Softtrades Technology")
-    sender = f"{company_name} Website <{sender_email}>"
-    subject_context = company or "New Lead"
-
-    escaped_name = escape(name)
-    escaped_email = escape(email)
-    escaped_company = escape(company) if company else "Not Provided"
-    escaped_message = escape(message).replace("\n", "<br>")
-
-    email_message = EmailMessage()
-    email_message["Subject"] = f"New Business Inquiry | {subject_context} | {name}"
-    email_message["From"] = sender
-    email_message["To"] = recipient
-    email_message["Reply-To"] = email
-    email_message.set_content(
-        "\n".join(
-            [
-                f"{company_name} - Website Contact Inquiry",
-                "",
-                f"Name: {name}",
-                f"Work Email: {email}",
-                f"Company: {company or 'Not Provided'}",
-                "",
-                "Message:",
-                message,
-            ]
-        )
-    )
-    email_message.add_alternative(
-        f"""
-<html>
-  <body style="font-family: Arial, sans-serif; color: #1f2937; line-height: 1.6;">
-    <h2 style="margin: 0 0 12px;">{escape(company_name)} - Website Contact Inquiry</h2>
-    <p style="margin: 0 0 16px;">A new message has been submitted through the website contact form.</p>
-    <table style="border-collapse: collapse; width: 100%; max-width: 680px; margin-bottom: 16px;">
-      <tr>
-        <td style="padding: 8px; border: 1px solid #e5e7eb; font-weight: 700; width: 160px;">Name</td>
-        <td style="padding: 8px; border: 1px solid #e5e7eb;">{escaped_name}</td>
-      </tr>
-      <tr>
-        <td style="padding: 8px; border: 1px solid #e5e7eb; font-weight: 700;">Work Email</td>
-        <td style="padding: 8px; border: 1px solid #e5e7eb;">{escaped_email}</td>
-      </tr>
-      <tr>
-        <td style="padding: 8px; border: 1px solid #e5e7eb; font-weight: 700;">Company</td>
-        <td style="padding: 8px; border: 1px solid #e5e7eb;">{escaped_company}</td>
-      </tr>
-    </table>
-    <p style="margin: 0 0 6px; font-weight: 700;">Message</p>
-    <div style="padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; background: #f9fafb;">{escaped_message}</div>
-  </body>
-</html>
-""",
-        subtype="html",
-    )
-
-    return email_message
-
-
-# DEPRECATED: Email sending moved to frontend with EmailJS
-def _send_email(payload: dict[str, str]) -> str:
-    message = _build_message(payload)
-
-    smtp_host = os.getenv("SMTP_HOST")
-    smtp_port = int(os.getenv("SMTP_PORT", "587"))
-    smtp_user = os.getenv("SMTP_USER")
-    smtp_password = os.getenv("SMTP_PASSWORD")
-    use_tls = os.getenv("SMTP_USE_TLS", "true").lower() not in {"false", "0", "no"}
-
-    if not smtp_host or not smtp_user or not smtp_password:
-        raise RuntimeError("Set SMTP_HOST, SMTP_USER, and SMTP_PASSWORD before sending mail")
-
-    context = ssl.create_default_context()
-
-    # Use SMTP_SSL for port 465, regular SMTP with TLS for other ports
-    if smtp_port == 465:
-        client = smtplib.SMTP_SSL(smtp_host, smtp_port, context=context)
-    else:
-        client = smtplib.SMTP(smtp_host, smtp_port)
-
-    with client:
-        client.ehlo()
-        if use_tls and smtp_port != 465:
-            client.starttls(context=context)
-            client.ehlo()
-        client.login(smtp_user, smtp_password)
-        client.send_message(message)
-
-    return str(message["To"])
+# Contact/email sending moved to frontend with EmailJS — backend no longer sends email
 
 
 @lru_cache(maxsize=1)
@@ -280,30 +175,17 @@ def _set_cors_headers(response):
     return response
 
 
+@app.route("/api/health", methods=["GET"])
+def health_check():
+    return jsonify({"ok": True, "service": "softtrades-api"})
+
+
 def _get_admin_secret_header() -> str:
     return (
         request.headers.get("ADMIN_SECRET", "")
         or request.headers.get("X-Admin-Key", "")
         or request.headers.get("x-admin-key", "")
     )
-
-
-@app.route("/api/health", methods=["GET"])
-def health_check():
-    return jsonify({"ok": True, "service": "softtrades-api"})
-
-
-@app.route("/api/contact", methods=["POST"])
-def contact_form():
-    try:
-        payload = request.get_json(force=True) or {}
-        recipient = _send_email(payload)
-    except (json.JSONDecodeError, ValueError, RuntimeError, TypeError) as error:
-        return jsonify({"error": str(error)}), 400
-    except smtplib.SMTPException as error:
-        return jsonify({"error": str(error)}), 400
-
-    return jsonify({"ok": True, "recipient": recipient})
 
 
 @app.route("/api/jobs", methods=["GET", "POST", "OPTIONS"])
