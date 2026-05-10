@@ -2,15 +2,9 @@
 
 
 import { Rocket, Zap, Users } from "lucide-react";
-import softtrading_mobile from "@/assets/softtrading_mobile.png";
-import softysms_mobile from "@/assets/softysms_mobile.png";
-import matoshri_mobile from "@/assets/matoshri_mobile.png";
 // import laptopTradingImg from "@/assets/laptop_trading.png";
-import incomaxImg from "@/assets/incomax.png";
 import softtrades1 from "@/assets/softtrades1.jpeg";
 import softtrades2 from "@/assets/softtrades2.jpeg";
-import softtrades3 from "@/assets/softtrades3.jpeg";
-import softtrades4 from "@/assets/softtrades4.jpeg";
 import softtrades5 from "@/assets/softtrades5.jpeg";
 import softtrades6 from "@/assets/softtrades6.jpeg";
 import softtrades7 from "@/assets/softtrades7.jpeg";
@@ -30,8 +24,8 @@ import matoshri5 from "@/assets/matoshri5.jpeg";
 import incomax1 from "@/assets/incomax1.jpeg";
 import incomax2 from "@/assets/incomax2.jpeg";
 import incomax3 from "@/assets/incomax3.jpeg";
-import founderimg from "@/assets/founder_img.png";
-import teammate1 from "@/assets/teammate1.jpg";
+import founderimg from "@/assets/atul_nagane.png";
+import teammate1 from "@/assets/akanksha_jedhe.jpg";
 
 export const navigation = [
   { label: "Home", href: "/" },
