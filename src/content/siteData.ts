@@ -24,8 +24,8 @@ import matoshri5 from "@/assets/matoshri5.jpeg";
 import incomax1 from "@/assets/incomax1.jpeg";
 import incomax2 from "@/assets/incomax2.jpeg";
 import incomax3 from "@/assets/incomax3.jpeg";
-import founderimg from "@/assets/atul_nagane.png";
-import teammate1 from "@/assets/akanksha_jedhe.jpg";
+import founderimg from "@/assets/atul_nagane.jpeg";
+import teammate1 from "@/assets/akanksha_jedhe.png";
 
 export const navigation = [
   { label: "Home", href: "/" },

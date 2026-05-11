@@ -1,8 +1,8 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import atul_nagane_img from "@/assets/atul_nagane.png";
-import akanksha_jedhe_img from "@/assets/akanksha_jedhe.jpg";
+import atul_nagane_img from "@/assets/atul_nagane.jpeg";
+import akanksha_jedhe_img from "@/assets/akanksha_jedhe.png";
 import priyanka_bhosale_img from "@/assets/priyanka_bhosale.jpeg";
 
 const teamMembers = [
