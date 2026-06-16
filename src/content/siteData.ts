@@ -187,7 +187,7 @@ export const reviews = [
 ] as const;
 
 export const contactMethods = [
-  { label: "Email", value: "support@softtrades.in", href: "mailto:support@softtrades.in" },
+  { label: "Email", value: "hello@softtradestech.com", href: "mailto:hello@softtradestech.com" },
   { label: "Phone", value: "+91 87888 83025", href: "tel:+918788883025" },
   { label: "WhatsApp", value: "Chat with our team", href: "https://wa.me/918788883025" },
   { label: "Location", value: "Pune, Maharashtra, India", href: "https://maps.google.com/?q=Pune%2C%20Maharashtra%2C%20India" },
