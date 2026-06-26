@@ -1,30 +1,7 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import atul_nagane_img from "@/assets/atul_nagane.jpeg";
-import akanksha_jedhe_img from "@/assets/akanksha_jedhe.png";
-import priyanka_bhosale_img from "@/assets/priyanka_bhosale.jpeg";
-
-const teamMembers = [
-  {
-    name: "Atul Nagane",
-    designation: "CEO",
-    photo: atul_nagane_img,
-    summary: "Leads product vision, client consulting, and long-term solution strategy across finance and enterprise software.",
-  },
-  {
-    name: "Priyanka Bhosale",
-    designation: "CFO",
-    photo: priyanka_bhosale_img,
-    summary: "Leads financial planning, budgeting, and governance to keep delivery sustainable, cash flow healthy, and business decisions aligned with long-term growth.",
-  },
-  {
-    name: "Akanksha Jedhe",
-    designation: "Full Stack Developer",
-    photo: akanksha_jedhe_img,
-    summary: "Drives architecture, delivery systems, and engineering quality across web platforms and custom software builds.",
-  },
-];
+import { teamMembers } from "@/content/siteData";
 
 const ProblemSolutionSection = () => {
   const { ref, isVisible } = useScrollAnimation();
@@ -48,7 +25,7 @@ const ProblemSolutionSection = () => {
           {teamMembers.map((member, index) => (
             <article
               key={member.name}
-              className={`bg-card rounded-2xl border border-border/50 card-shadow hover:card-shadow-hover transition-all duration-500 overflow-hidden opacity-0 ${isVisible ? "animate-fade-up" : ""}`}
+              className={`interactive-card overflow-hidden rounded-2xl border border-border/50 bg-card card-shadow opacity-0 ${isVisible ? "animate-fade-up" : ""}`}
               style={{ animationDelay: `${0.12 + index * 0.08}s` }}
             >
               <div className="p-3">

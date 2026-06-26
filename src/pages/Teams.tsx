@@ -18,7 +18,7 @@ const Teams = () => {
               <p className="text-lg text-muted-foreground leading-relaxed">Named specialists, clear ownership, and visible delivery from day one. Softtrades pairs leadership, engineering, and design roles so every project has the right people on the right work stream.</p>
               <div className="grid grid-cols-2 gap-4">
                 <div className="rounded-lg bg-primary/10 p-4">
-                  <div className="text-2xl font-bold text-primary">4</div>
+                  <div className="text-2xl font-bold text-primary">3</div>
                   <div className="text-sm text-muted-foreground">core leaders</div>
                 </div>
                 <div className="rounded-lg bg-primary/10 p-4">

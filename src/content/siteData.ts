@@ -26,6 +26,7 @@ import incomax2 from "@/assets/incomax2.jpeg";
 import incomax3 from "@/assets/incomax3.jpeg";
 import founderimg from "@/assets/atul_nagane.jpeg";
 import teammate1 from "@/assets/akanksha_jedhe.png";
+import priyankaBhosale from "@/assets/priyanka_bhosale.jpeg";
 
 export const navigation = [
   { label: "Home", href: "/" },
@@ -41,42 +42,42 @@ export const homeCards = [
     title: "Teams",
     description: "Meet the named leaders, specialists, and delivery squads behind every project.",
     href: "/teams",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=80",
+    image: "/team-group.svg",
     accent: "Leadership and delivery",
   },
   {
     title: "Offerings",
     description: "Explore trading, web, mobile, and automation solutions tailored to business goals.",
     href: "/offerings",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80",
+    image: "/service-overview.svg",
     accent: "Solutions and services",
   },
   {
     title: "Projects",
     description: "Review polished dashboards, product reels, and delivery snapshots from our work.",
     href: "/projects",
-    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80",
+    image: "/project-platform.svg",
     accent: "Case studies and media",
   },
   {
     title: "Reviews",
     description: "Read client ratings, outcomes, and contact references from supported teams.",
     href: "/reviews",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80",
+    image: "/client-review.svg",
     accent: "Proof and feedback",
   },
   {
     title: "About",
     description: "Understand our process, delivery culture, and long-term partnership style.",
     href: "/about",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80",
+    image: "/about-growth.svg",
     accent: "Process and culture",
   },
   {
     title: "Contact",
     description: "Reach the team with your scope, timeline, or support request.",
     href: "/contact",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80",
+    image: "/office-boardroom.svg",
     accent: "Next step",
   },
 ] as const;
@@ -107,22 +108,16 @@ export const teamMembers = [
     summary: "Leads product vision, client consulting, and long-term solution strategy across finance and enterprise software.",
   },
   {
+    name: "Priyanka Bhosale",
+    designation: "CFO",
+    photo: priyankaBhosale,
+    summary: "Leads financial planning, budgeting, and governance to keep delivery sustainable, cash flow healthy, and business decisions aligned with long-term growth.",
+  },
+  {
     name: "Akanksha Jedhe",
     designation: "Full Stack Developer",
     photo: teammate1,
     summary: "Drives architecture, delivery systems, and engineering quality across web platforms and custom software builds.",
-  },
-  // {
-  //   name: "Rohan Deshmukh",
-  //   designation: "Lead Quant & Automation Architect",
-  //   photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
-  //   summary: "Designs algo trading, forex automation, and real-time data workflows with a focus on reliability and speed.",
-  // },
-  {
-    name: "Priya Mehta",
-    designation: "Mobile & Experience Design Lead",
-    photo: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80",
-    summary: "Owns user journeys, mobile application design, and polished interfaces for business-focused digital products.",
   },
 ] as const;
 
