@@ -124,12 +124,12 @@ export const teamMembers = [
   //   photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
   //   summary: "Designs algo trading, forex automation, and real-time data workflows with a focus on reliability and speed.",
   // },
-  {
-    name: "Priya Mehta",
-    designation: "Mobile & Experience Design Lead",
-    photo: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80",
-    summary: "Owns user journeys, mobile application design, and polished interfaces for business-focused digital products.",
-  },
+  // {
+  //   name: "Priya Mehta",
+  //   designation: "Mobile & Experience Design Lead",
+  //   photo: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80",
+  //   summary: "Owns user journeys, mobile application design, and polished interfaces for business-focused digital products.",
+  // },
 ] as const;
 
 export const projectCards = [
