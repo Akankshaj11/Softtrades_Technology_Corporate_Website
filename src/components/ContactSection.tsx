@@ -104,8 +104,8 @@ const ContactSection = () => {
               </div>
               <div>
                 <div className="text-sm text-muted-foreground">Email us at</div>
-                <a href="mailto:support@softtrades.in" className="font-semibold text-foreground hover:text-accent transition-colors">
-                  support@softtrades.in
+                <a href="mailto:hello@softtradestech.com" className="font-semibold text-foreground hover:text-accent transition-colors">
+                  hello@softtradestech.com
                 </a>
               </div>
             </div>
