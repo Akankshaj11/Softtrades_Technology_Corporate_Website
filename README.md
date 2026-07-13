@@ -70,4 +70,4 @@ environment variables for sending mail:
 - `SMTP_USER`
 - `SMTP_PASSWORD`
 - `SMTP_FROM_EMAIL` (optional)
-- `RECIPIENT_EMAIL` (defaults to `support@softtrades.in`)
+- `RECIPIENT_EMAIL` (defaults to `hello@softtradestech.com`)

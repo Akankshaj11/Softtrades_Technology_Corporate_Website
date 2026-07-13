@@ -122,14 +122,15 @@ const WhyChooseUsSection = () => {
                 </div>
 
                 {/* Slide Indicators - subtle dots at bottom */}
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+                <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
                   {carouselImages.map((_, index) => (
-                    <div
+                    <button
                       key={index}
-                      className={`h-2 w-2 rounded-full transition-all duration-300 cursor-pointer hover:scale-125 ${
-                        index === currentImageIndex
-                          ? "bg-white w-6"
-                          : "bg-white/40 hover:bg-white/60"
+                      type="button"
+                      aria-label={`Go to slide ${index + 1}`}
+                      onClick={() => setCurrentImageIndex(index)}
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        index === currentImageIndex ? "w-6 bg-white" : "w-2 bg-white/40 hover:bg-white/70"
                       }`}
                     />
                   ))}

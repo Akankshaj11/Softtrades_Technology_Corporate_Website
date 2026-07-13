@@ -6,7 +6,7 @@
 
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { translations } from "@/i18n/translations";
-import founderimg from "@/assets/atul_nagane.png";
+import founderimg from "@/assets/atul_nagane.jpeg";
 
 const MeetOurFounderSection = () => {
   const { ref, isVisible } = useScrollAnimation();

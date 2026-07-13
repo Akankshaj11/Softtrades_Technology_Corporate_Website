@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://softtrades.in/sitemap.xml
+Sitemap: https://softtradestech.com/sitemap.xml

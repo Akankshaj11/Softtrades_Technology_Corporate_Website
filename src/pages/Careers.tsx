@@ -22,7 +22,7 @@ type Job = {
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
 const apiUrl = (path: string) => `${API_BASE_URL}${path}`;
-const CAREERS_EMAIL = import.meta.env.VITE_CAREERS_EMAIL ?? "support@softtrades.in";
+const CAREERS_EMAIL = import.meta.env.VITE_CAREERS_EMAIL ?? "hello@softtradestech.com";
 
 const splitLines = (value: string) =>
   value

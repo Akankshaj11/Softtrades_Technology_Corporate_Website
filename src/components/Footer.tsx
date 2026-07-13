@@ -64,7 +64,7 @@ const Footer = () => (
         <div>
           <h4 className="text-accent-foreground font-bold mb-5 uppercase text-xs tracking-widest">Contact</h4>
           <ul className="space-y-3">
-            <li><a href="mailto:support@softtrades.in" className="text-accent-foreground/60 text-sm hover:text-accent-foreground transition-colors break-all">support@softtrades.in</a></li>
+            <li><a href="mailto:hello@softtradestech.com" className="text-accent-foreground/60 text-sm hover:text-accent-foreground transition-colors break-all">hello@softtradestech.com</a></li>
             <li><a href="tel:+918788883025" className="text-accent-foreground/60 text-sm hover:text-accent-foreground transition-colors">+91 87888 83025</a></li>
             <li className="text-accent-foreground/60 text-sm">Pune, Maharashtra, India</li>
           </ul>

@@ -4,7 +4,7 @@ import { reviews, contactMethods } from "@/content/siteData";
 
 const reviewContactMethods = contactMethods.map((method) =>
   method.label === "Email"
-    ? { ...method, value: "support@softtrades.in", href: "mailto:support@softtrades.in" }
+    ? { ...method, value: "hello@softtradestech.com", href: "mailto:hello@softtradestech.com" }
     : method,
 );
 
