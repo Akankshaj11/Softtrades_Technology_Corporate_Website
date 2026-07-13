@@ -8,7 +8,7 @@ const CTASection = () => {
   const t = translations.cta;
 
   return (
-    <section className="py-28 px-4">
+    <section className="py-28 px-4 bg-gradient-to-b from-blue-50 to-background">
       <div ref={ref} className="max-w-4xl mx-auto">
         <div
           className={`gradient-primary-bg rounded-3xl p-12 md:p-16 text-center relative overflow-hidden opacity-0 ${isVisible ? "animate-scale-in" : ""}`}

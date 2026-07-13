@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { NavLink } from "@/components/NavLink";
 import { softtradesLogo } from "@/lib/branding";
 import { cn } from "@/lib/utils";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 const links = [
   { label: "Home", href: "/" },
@@ -61,6 +62,9 @@ const Navbar = () => {
               {l.label}
             </NavLink>
           ))}
+          <div className="ml-4 flex items-center">
+            <LanguageSwitcher scrolled={scrolled} />
+          </div>
           <Link
             to="/contact"
             className="ml-4 inline-flex items-center rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:opacity-95 hover:shadow-md"
@@ -98,6 +102,9 @@ const Navbar = () => {
               {l.label}
             </NavLink>
           ))}
+          <div className="flex justify-center py-3 border-t border-accent-foreground/10 mt-3">
+            <LanguageSwitcher scrolled={true} />
+          </div>
           <Link
             to="/contact"
             onClick={() => setOpen(false)}

@@ -1,6 +1,6 @@
-export type Language = "en";
+export type Language = "en" | "hi" | "mr";
 
-const same = <T,>(value: T) => ({ en: value });
+const same = <T,>(value: T) => ({ en: value, hi: value, mr: value });
 
 export const translations = {
   nav: {
@@ -93,24 +93,24 @@ export const translations = {
 
   ourStory: {
     badge: same("Our Story"),
-    headline: same("Softtrades Technology was founded with a clear vision — to bridge the gap between complex business challenges and effective technological solutions."),
+    headline: same("Bridging the gap between complex business challenges and efficient software solutions."),
     paragraphs: same([
-      "What began as a focused initiative to build high-performance systems has evolved into a full-scale software development company serving multiple domains, including trading, enterprise applications, and digital platforms.",
-      "Over time, we have successfully delivered 5+ projects, consistently maintaining high client satisfaction by prioritizing reliability, performance, and transparency in every engagement.",
-      "Our journey is driven by continuous learning, adaptation to emerging technologies, and a strong belief in building solutions that stand the test of time."
+      "We deliver high-performance software for algorithmic trading, enterprise management, and web/mobile platforms.",
+      "Our team prioritizes transparency and engineering quality, maintaining a track record of reliable project delivery.",
+      "We partner with businesses long-term to keep their systems modern, secure, and scalable."
     ]),
     image: same("https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80"),
   },
 
   ourVision: {
     badge: same("Our Vision"),
-    headline: same("Our vision is to become a trusted technology partner for businesses worldwide by delivering innovative, scalable, and future-ready software solutions."),
-    subtitle: same("We aim to:"),
+    headline: same("Our goal is to build secure, future-ready systems that drive business efficiency."),
+    subtitle: same("Core principles:"),
     items: same([
-      "Empower businesses through intelligent and efficient digital systems",
-      "Set benchmarks in software quality, performance, and reliability",
-      "Continuously evolve with emerging technologies and industry demands",
-      "Build long-term partnerships based on trust, transparency, and results",
+      "Empower businesses with efficient digital systems",
+      "Maintain high standards in performance and reliability",
+      "Evolve continuously with emerging technologies",
+      "Build long-term partnerships based on results",
     ]),
   },
 
@@ -122,19 +122,19 @@ export const translations = {
     steps: same([
       {
         title: "Discovery",
-        description: "Understand your business goals, users, and technical requirements.",
+        description: "Aligning technical objectives and scoping requirements.",
       },
       {
-        title: "Architecture & Design",
-        description: "Define system architecture, UX flows, and milestone-based delivery plan.",
+        title: "Architecture",
+        description: "Designing system components and UX frameworks.",
       },
       {
-        title: "Build & Integrate",
-        description: "Develop features, connect services, and integrate required third-party systems.",
+        title: "Development",
+        description: "Building robust features and testing code.",
       },
       {
-        title: "Launch & Support",
-        description: "Deploy confidently and scale with monitoring, enhancements, and support.",
+        title: "Deployment",
+        description: "Deploying production-ready products with monitoring.",
       },
     ]),
   },

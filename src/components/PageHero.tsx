@@ -61,8 +61,8 @@ const AnimatedStat = ({ value, label }: HeroStat) => {
       ref={ref}
       className="min-w-0 rounded-2xl border border-white/15 bg-white/10 px-2 py-2 text-center shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-white/15 sm:px-3 sm:py-3"
     >
-      <div className="text-lg font-black leading-none text-white sm:text-2xl">{display}</div>
-      <div className="mt-1 text-[10px] font-medium leading-tight text-white/75 sm:text-sm">{label}</div>
+      <div className="text-base font-black leading-none text-white sm:text-xl">{display}</div>
+      <div className="mt-1 text-[9px] font-medium leading-tight text-white/75 sm:text-xs">{label}</div>
     </div>
   );
 };
@@ -82,7 +82,7 @@ const PageHero = ({
   const hasBusinessesWord = titleParts.length > 1;
 
   return (
-    <section className="relative overflow-hidden overflow-x-hidden px-4" style={{ minHeight: "100vh" }}>
+    <section className="relative overflow-hidden overflow-x-hidden px-4 h-screen w-full">
       <div className="absolute inset-0 pointer-events-none">
         {showVideo ? (
           <video
@@ -108,21 +108,20 @@ const PageHero = ({
       </div>
 
       <div
-        className={`relative z-10 mx-auto flex max-w-7xl items-center pt-24 md:pt-28 ${reverse ? "justify-end" : "justify-start"}`}
-        style={{ minHeight: "100vh" }}
+        className={`relative z-10 mx-auto flex max-w-7xl items-center h-full w-full pt-16 md:pt-20 ${reverse ? "justify-end" : "justify-start"}`}
       >
-        <div className="max-w-3xl space-y-8 pb-24">
+        <div className="max-w-3xl space-y-5 md:space-y-8 pb-16 md:pb-20">
           <div className="inline-flex animate-fade-in items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white shadow-lg backdrop-blur-md">
             <span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-primary" />
             {eyebrow}
           </div>
 
           <div className="space-y-5">
-            <h1 className="max-w-3xl animate-fade-up text-3xl font-black tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
+            <h1 className="max-w-3xl animate-fade-up text-2xl font-black tracking-tight text-white sm:text-3xl md:text-4xl lg:text-5xl">
               {hasBusinessesWord ? (
                 <>
                   {titleParts[0]}
-                  <span className="bg-gradient-to-r from-primary via-[hsl(323_79%_53%)] to-[hsl(36_96%_56%)] bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-primary via-blue-500 to-teal-400 bg-clip-text text-transparent">
                     Businesses
                   </span>
                   {titleParts.slice(1).join("Businesses")}
@@ -132,7 +131,7 @@ const PageHero = ({
               )}
             </h1>
             <p
-              className="max-w-2xl animate-fade-up text-base leading-7 text-white/85 md:text-lg md:leading-8"
+              className="max-w-2xl animate-fade-up text-sm leading-relaxed text-white/85 sm:text-base"
               style={{ animationDelay: "0.08s" }}
             >
               {description}

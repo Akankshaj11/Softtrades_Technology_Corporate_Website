@@ -25,7 +25,7 @@ const About = () => {
                 }`}
                 style={{ animationDelay: "0.1s" }}
               >
-                <b>Softtrades Technology Pvt Ltd </b>is a modern software solutions company focused on building scalable, high-performance, and reliable digital systems for businesses across industries. We specialize in designing and developing web applications, mobile platforms, enterprise systems, and domain-specific solutions that are engineered for real-world performance. Our approach combines strong technical expertise with a deep understanding of business needs, allowing us to deliver software that is not only functional but also impactful. With a commitment to precision, quality, and long-term value, we partner with organizations to help them innovate, streamline operations, and scale efficiently in a competitive digital landscape.
+                <b>Softtrades Technology Pvt Ltd</b> builds high-performance, scalable web applications, mobile platforms, and algorithmic trading systems. We combine technical excellence with domain expertise to deliver reliable software engineered for real-world performance.
               </p>
              
             </div>

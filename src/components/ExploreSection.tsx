@@ -7,7 +7,7 @@ const ExploreSection = () => {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section id="explore" ref={ref} className="relative px-4 py-24">
+    <section id="explore" ref={ref} className="relative px-4 py-24 bg-gradient-to-b from-background to-slate-50">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 text-center">
           <p
@@ -34,10 +34,10 @@ const ExploreSection = () => {
             <Link
               key={card.href}
               to={card.href}
-              className={`group interactive-card relative overflow-hidden rounded-[1.75rem] border border-border/60 bg-card/90 opacity-0 shadow-sm ${isVisible ? "animate-fade-up" : ""}`}
+              className={`group relative overflow-hidden rounded-[1.75rem] border border-border/60 bg-card/95 opacity-0 shadow-sm transition-all duration-500 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:border-primary/40 hover:shadow-lg hover:bg-card ${isVisible ? "animate-fade-up" : ""}`}
               style={{ animationDelay: `${0.12 + index * 0.07}s` }}
             >
-              <div className="relative h-44 overflow-hidden">
+              <div className="relative h-36 overflow-hidden">
                 <img
                   src={card.image}
                   alt=""
@@ -49,16 +49,16 @@ const ExploreSection = () => {
                 </span>
               </div>
 
-              <div className="space-y-3 p-6">
+              <div className="space-y-2 p-5">
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-xl font-bold text-foreground transition-colors group-hover:text-primary">
+                  <h3 className="text-lg font-bold text-foreground transition-colors group-hover:text-primary">
                     {card.title}
                   </h3>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-all duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground">
-                    <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12" />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-all duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground">
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-12" />
                   </span>
                 </div>
-                <p className="text-sm leading-relaxed text-muted-foreground">{card.description}</p>
+                <p className="text-xs leading-relaxed text-muted-foreground">{card.description}</p>
               </div>
             </Link>
           ))}

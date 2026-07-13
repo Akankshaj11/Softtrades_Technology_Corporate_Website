@@ -35,10 +35,9 @@ const ProductHighlightsSection = () => {
         {/* Heading Section */}
         <div className="text-center mb-16">
           <span
-            className={`inline-block text-sm font-semibold uppercase tracking-wider mb-3 opacity-0 ${
+            className={`inline-block text-sm font-semibold uppercase tracking-wider mb-3 text-primary opacity-0 ${
               isVisible ? "animate-fade-up" : ""
             }`}
-            style={{ color: "hsl(250, 85%, 70%)" }}
           >
             {t.badge[lang]}
           </span>
@@ -53,7 +52,7 @@ const ProductHighlightsSection = () => {
             <span
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, hsl(250, 85%, 70%), hsl(170, 80%, 55%))",
+                  "linear-gradient(135deg, hsl(var(--primary)), hsl(190, 90%, 45%))",
               }}
               className="bg-clip-text text-transparent"
             >

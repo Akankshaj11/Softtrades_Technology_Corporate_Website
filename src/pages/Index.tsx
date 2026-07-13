@@ -4,7 +4,7 @@ import ExploreSection from "@/components/ExploreSection";
 import WhyChooseUsSection from "@/components/WhyChooseUsSection";
 import WhyClientsTrustUs from "@/components/WhyClientsTrustUs";
 import { testimonials, processSteps, technologyStack } from "@/content/siteData";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { useState, useEffect } from "react";
 import { FaAws } from "react-icons/fa6";
 import {
@@ -38,23 +38,22 @@ const iconMap: Record<string, React.ComponentType<{ size?: number; className?: s
 };
 
 const Index = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
   const [activeTech, setActiveTech] = useState<number | null>(null);
-  const isMobile = useIsMobile();
-  const totalSlides = isMobile ? Math.max(1, processSteps.length) : Math.max(1, processSteps.length - 2);
-  const slideWidth = isMobile ? 100 : 100 / 3;
+  const [activeNode, setActiveNode] = useState(0);
+  const { ref: timelineRef, isVisible: isTimelineVisible } = useScrollAnimation(0.1);
 
+  // Auto-advance the active step in a loop when in view
   useEffect(() => {
-    setCurrentSlide((prev) => Math.min(prev, totalSlides - 1));
-  }, [totalSlides]);
-
-  useEffect(() => {
+    if (!isTimelineVisible) {
+      setActiveNode(0); // Reset when scrolled out of view
+      return;
+    }
     const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % totalSlides);
-    }, 5000);
+      setActiveNode((prev) => (prev + 1) % 6);
+    }, 4000);
 
     return () => clearInterval(interval);
-  }, [totalSlides]);
+  }, [isTimelineVisible]);
   return (
     <SiteShell animatePage={false}>
       <PageHero
@@ -78,52 +77,146 @@ const Index = () => {
       <WhyClientsTrustUs />
 
       {/* Our Process Timeline - Carousel */}
-      <section className="px-4 py-24 bg-secondary">
-        <div className="mx-auto max-w-7xl">
+      <section ref={timelineRef} className="px-4 py-24 bg-gradient-to-b from-blue-50 to-blue-100 overflow-hidden">
+        <div className={`mx-auto max-w-7xl transition-all duration-750 transform ${
+          isTimelineVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        }`}>
           <div className="mb-12 text-center">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary">Our Methodology</p>
             <h2 className="text-3xl font-black tracking-tight text-foreground md:text-4xl">How We Work With You</h2>
           </div>
           
-          {/* Carousel Container */}
-          <div className="relative overflow-hidden">
-            <div className="flex transition-transform duration-500 ease-in-out" style={{ transform: `translateX(-${currentSlide * slideWidth}%)` }}>
-              {processSteps.map((step, index) => (
-                <div key={index} className="min-w-full px-1.5 sm:min-w-[33.333333%] sm:flex sm:justify-center sm:px-2">
-                  <div className="interactive-card w-full rounded-lg border border-border/50 bg-card p-8 shadow-sm">
-                    <div className="space-y-3">
-                      <div className="flex items-center gap-3 sm:gap-4">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-base sm:h-12 sm:w-12 sm:text-lg">
-                          {step.number}
-                        </div>
-                        <h3 className="text-base font-bold text-foreground sm:text-lg">{step.title}</h3>
-                      </div>
-                      <p className="text-sm text-muted-foreground">{step.description}</p>
+          {/* Timeline Nodes & Connecting Line (Desktop) */}
+          <div className="hidden md:block relative w-full pt-10 pb-28">
+            {/* Background Line (connects all nodes) */}
+            <div className="absolute left-6 right-6 top-[34px] h-1 -translate-y-1/2 bg-border/40 rounded-full" />
+            
+            {/* Active Colored Progress Line */}
+            <div 
+              className={`absolute left-6 top-[34px] h-1 -translate-y-1/2 rounded-full transition-all duration-700 ease-in-out ${
+                activeNode === 5 ? "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" : "bg-primary shadow-[0_0_8px_rgba(59,130,246,0.5)]"
+              }`}
+              style={{ width: `calc(${(activeNode / 5) * 100}% - 0px)` }}
+            />
+            
+            {/* Nodes Row */}
+            <div className="relative flex justify-between items-center w-full">
+              {processSteps.map((step, index) => {
+                const isActive = index <= activeNode;
+                const isCurrent = index === activeNode;
+                const isLastNode = index === 5;
+                
+                // Color config
+                let nodeBorderColor = "border-border/60 text-muted-foreground bg-transparent";
+                if (isActive) {
+                  nodeBorderColor = isLastNode ? "border-emerald-500 text-emerald-500 bg-transparent" : "border-primary text-primary bg-transparent";
+                }
+                
+                let activeNodeBg = "";
+                if (isCurrent) {
+                  activeNodeBg = isLastNode ? "bg-emerald-500 text-white animate-pulse-ring" : "bg-primary text-white";
+                }
+
+                return (
+                  <div key={index} className="flex flex-col items-center group relative w-1/6">
+                    {/* Node circle */}
+                    <button
+                      onClick={() => setActiveNode(index)}
+                      className={`relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 font-extrabold text-sm transition-all duration-500 ${nodeBorderColor} ${activeNodeBg} hover:scale-110`}
+                    >
+                      {/* Pulse Ring for active node */}
+                      {isCurrent && (
+                        <span className={`absolute inset-0 rounded-full animate-pulse-ring ${
+                          isLastNode ? "bg-emerald-500/30" : "bg-primary/30"
+                        }`} />
+                      )}
+                      {step.number}
+                    </button>
+
+                    {/* Step Content */}
+                    <div className="absolute top-16 flex flex-col items-center text-center w-[170px] px-2">
+                      <h4 className={`font-extrabold text-sm transition-colors duration-300 ${
+                        isCurrent ? (isLastNode ? "text-emerald-600" : "text-primary") : "text-foreground"
+                      }`}>
+                        {step.title}
+                      </h4>
+                      <p className="text-muted-foreground text-[11px] mt-1.5 leading-relaxed">
+                        {step.description}
+                      </p>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
+          </div>
 
-            {/* Carousel Indicators */}
-            <div className="mt-8 flex justify-center gap-2">
-              {Array.from({ length: totalSlides }).map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentSlide(index)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    index === currentSlide ? "bg-primary w-8" : "bg-border w-2"
-                  }`}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
+          {/* Timeline Nodes & Connecting Line (Mobile) */}
+          <div className="md:hidden relative w-full pl-6 py-4">
+            {/* Background Line (Vertical) */}
+            <div className="absolute left-6 top-6 bottom-6 w-1 -translate-x-1/2 bg-border/40 rounded-full" />
+
+            {/* Active Colored Progress Line (Vertical) */}
+            <div 
+              className={`absolute left-6 top-6 w-1 -translate-x-1/2 rounded-full transition-all duration-700 ease-in-out ${
+                activeNode === 5 ? "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" : "bg-primary shadow-[0_0_8px_rgba(59,130,246,0.5)]"
+              }`}
+              style={{ height: `calc(${(activeNode / 5) * 100}% - 0px)` }}
+            />
+
+            {/* Nodes Stack */}
+            <div className="relative space-y-8">
+              {processSteps.map((step, index) => {
+                const isActive = index <= activeNode;
+                const isCurrent = index === activeNode;
+                const isLastNode = index === 5;
+
+                // Color config
+                let nodeBorderColor = "border-border/60 text-muted-foreground bg-transparent";
+                if (isActive) {
+                  nodeBorderColor = isLastNode ? "border-emerald-500 text-emerald-500 bg-transparent" : "border-primary text-primary bg-transparent";
+                }
+                
+                let activeNodeBg = "";
+                if (isCurrent) {
+                  activeNodeBg = isLastNode ? "bg-emerald-500 text-white" : "bg-primary text-white";
+                }
+
+                return (
+                  <div key={index} className="flex gap-6 items-start relative z-10">
+                    {/* Node circle */}
+                    <button
+                      onClick={() => setActiveNode(index)}
+                      className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 font-extrabold text-sm transition-all duration-500 ${nodeBorderColor} ${activeNodeBg} hover:scale-105`}
+                    >
+                      {isCurrent && (
+                        <span className={`absolute inset-0 rounded-full animate-pulse-ring ${
+                          isLastNode ? "bg-emerald-500/30" : "bg-primary/30"
+                        }`} />
+                      )}
+                      {step.number}
+                    </button>
+
+                    {/* Step Content */}
+                    <div className="pt-1">
+                      <h4 className={`font-extrabold text-base transition-colors duration-300 ${
+                        isCurrent ? (isLastNode ? "text-emerald-600" : "text-primary") : "text-foreground"
+                      }`}>
+                        {step.title}
+                      </h4>
+                      <p className="text-muted-foreground text-xs mt-1 leading-relaxed">
+                        {step.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
       {/* Technology Stack */}
-      <section className="px-4 py-24">
+      <section className="px-4 py-24 bg-gradient-to-b from-background to-slate-50">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 text-center">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary">Technology & Tools</p>
