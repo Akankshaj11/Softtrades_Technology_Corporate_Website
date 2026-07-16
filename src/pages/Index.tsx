@@ -87,11 +87,11 @@ const Index = () => {
       />
 
       <div className="bg-gradient-to-b from-[#0a152e] to-[#020813]">
-        <WhyChooseUsSection />
+        <WhyClientsTrustUs />
 
         <hr className="border-white/40 max-w-7xl mx-auto" />
 
-        <WhyClientsTrustUs />
+        <WhyChooseUsSection />
 
         <hr className="border-white/40 max-w-7xl mx-auto" />
 

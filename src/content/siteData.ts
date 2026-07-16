@@ -27,6 +27,10 @@ import incomax3 from "@/assets/incomax3.jpeg";
 import founderimg from "@/assets/atul_nagane.jpeg";
 import teammate1 from "@/assets/akanksha_jedhe.png";
 import priyankaBhosale from "@/assets/priyanka_bhosale.jpeg";
+import budgetcar1 from "@/assets/budgetcar1.png";
+import budgetcar2 from "@/assets/budgetcar2.png";
+import budgetcar3 from "@/assets/budgetcar3.png";
+import pocketflow1 from "@/assets/pocketflow1.png";
 
 export const navigation = [
   { label: "Home", href: "/" },
@@ -159,15 +163,17 @@ export const projectCards = [
     tag: "Website",
     metrics: ["25+ active traders", "99.9% uptime", "80% win ratio"],
     details: "Built with a clean, high-performance architecture and intelligent automation, delivering a seamless and professional trading experience.",
+    url: "https://softtrades.in/",
   },
   {
-    title: "Softysms - Auto Promotion Service for Indian Businesses",
-    description: "An intelligent automation system that converts every incoming call into a potential lead instantly.",
-    images: [softysms1, softysms2, softysms4],
-    initialIndex: 1,
-    tag: "Mobile app",
-    metrics: ["1K+ users", "1L+ SMS sent", "4.8★ rating"],
-    details: "Built for Indian businesses, this system delivers instant SMS + WhatsApp responses with zero manual effort—ensuring no lead is ever missed.",
+    title: "BudgetCar - Pre-Owned Vehicle Marketplace",
+    description: "A modern pre-owned vehicle listing platform featuring Firebase auth, Firestore syncing, and Cloudinary media uploads.",
+    images: [budgetcar1, budgetcar2, budgetcar3],
+    initialIndex: 0,
+    tag: "Web Application",
+    metrics: ["150+ certified cars", "Real-time updates", "Cloud-based hosting"],
+    details: "Built with React, Vite, and Tailwind CSS. Integrates Firestore for catalog updates, Firebase Authentication for inventory management, and Cloudinary for cover and gallery image processing.",
+    url: "https://budgetcarhub.in/",
   },
   {
     title: "Matoshri - Agro Consultancy Platform for Modern Farming",
@@ -177,15 +183,17 @@ export const projectCards = [
     tag: "Web Application",
     metrics: ["2k+ farmers supported", "95% farm success rate", "28% average yield growth"],
     details: "Built on practical field experience, delivering step-by-step guidance from soil preparation to harvest for consistent farm success.",
+    url: "https://matoshriagro.in/",
   },
   {
-    title: "Incomax-Trader - Algo Trading Control Platform",
-    description: "A professional-grade algorithmic trading control system for precision execution and real-time monitoring.",
-    images: [incomax1, incomax2, incomax3],
+    title: "PocketFlow - Premium Personal Finance Workspace",
+    description: "An interactive expense tracker and personal finance workspace with currency metrics and smart budgeting charts.",
+    images: [pocketflow1],
     initialIndex: 0,
-    tag: "Web Application",
-    metrics: ["Multi-leg strategies", "Real-time execution", "99.9% reliability"],
-    details: "Engineered for traders, featuring live market indices, execution logs and performance analytics—enabling precision trading.",
+    tag: "Web + Mobile Application",
+    metrics: ["5K+ monthly flows", "Multi-currency stats", "4.9★ app rating"],
+    details: "Designed for premium money management, featuring custom transaction ledgers, responsive budgeting categories, dynamic SVG charts, local data persistence, and progressive web app capabilities.",
+    url: "https://pocketflow.vercel.app/",
   },
 ] as const;
 

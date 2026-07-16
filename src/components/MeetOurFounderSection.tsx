@@ -13,7 +13,7 @@ const MeetOurFounderSection = () => {
   const t = translations.meetOurFounder;
 
   return (
-    <section id="meet-founder" className="py-8 px-4 bg-muted/40">
+    <section id="meet-founder" className="py-16 px-4 bg-transparent">
       <div ref={ref} className="max-w-7xl mx-auto">
         <div className="space-y-12">
           
@@ -22,7 +22,7 @@ const MeetOurFounderSection = () => {
             
             {/* Image */}
             <div
-              className={`mx-auto w-full max-w-[300px] overflow-hidden rounded-3xl border border-border/60 bg-card shadow-sm opacity-0 md:mx-0 md:-mt-4 ${
+              className={`mx-auto w-full max-w-[300px] overflow-hidden rounded-lg border border-[#1e293b]/50 bg-[#0a152e] shadow-sm opacity-0 md:mx-0 md:-mt-4 ${
                 isVisible ? "animate-fade-up" : ""
               }`}
               style={{ animationDelay: "0.12s" }}
@@ -50,7 +50,7 @@ const MeetOurFounderSection = () => {
                 }`}
                 style={{ animationDelay: "0.05s" }}
               >
-                <h2 className="text-3xl md:text-4xl font-extrabold leading-tight mb-3">
+                <h2 className="text-3xl md:text-4xl font-extrabold leading-tight text-white mb-3">
                   {t.name.en}
                 </h2>
 
@@ -58,7 +58,7 @@ const MeetOurFounderSection = () => {
                   {t.title.en}
                 </p>
 
-                <p className="text-muted-foreground text-lg leading-relaxed">
+                <p className="text-slate-300 text-lg leading-relaxed">
                   {t.name.en} {t.intro.en}
                 </p>
               </div>
@@ -72,21 +72,21 @@ const MeetOurFounderSection = () => {
             }`}
             style={{ animationDelay: "0.1s" }}
           >
-            <h3 className="text-2xl font-extrabold mb-8">
+            <h3 className="text-2xl font-extrabold text-white mb-8">
               {t.expertiseTitle.en}
             </h3>
 
-            <div className="grid gap-8 sm:grid-cols-2">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {t.expertise.en.map((item, i) => (
                 <div
                   key={i}
-                  className="rounded-lg border border-border/60 bg-card/50 p-6 hover:bg-card transition-colors"
+                  className="rounded-lg border border-slate-800 bg-[#0a152e] p-6 hover:bg-[#14264e] transition-all duration-300"
                 >
-                  <h4 className="text-lg font-bold text-foreground mb-2">
+                  <h4 className="text-lg font-bold text-white mb-2">
                     {item.title}
                   </h4>
 
-                  <p className="text-muted-foreground leading-relaxed">
+                  <p className="text-slate-400 leading-relaxed">
                     {item.description}
                   </p>
                 </div>

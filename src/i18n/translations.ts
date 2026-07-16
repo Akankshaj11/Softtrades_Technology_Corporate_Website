@@ -54,7 +54,7 @@ export const translations = {
     badge: same("Offerings"),
     headline1: same("Solutions for "),
     headlineHighlight: same("modern digital businesses"),
-    subtitle: same("End-to-end software services tailored to your domain and growth stage."),
+    subtitle: same(""),
     items: same([
       {
         title: "Algo Trading Software",
@@ -88,6 +88,22 @@ export const translations = {
         title: "Custom Software Development",
         description: "Tailored software products aligned with your business model, process, and roadmap.",
       },
+      {
+        title: "Cloud Migration & DevOps",
+        description: "Containerization, CI/CD pipeline automation, and zero-downtime AWS/Azure deployments.",
+      },
+      {
+        title: "Enterprise CRM & ERP",
+        description: "Custom customer relationship and resource planning systems built for seamless team workflows.",
+      },
+      {
+        title: "API & System Integration",
+        description: "Secure, self-documenting REST/GraphQL APIs with token-based access and high throughput.",
+      },
+      {
+        title: "Analytics & BI Dashboards",
+        description: "Real-time interactive data portals, KPI tracking charts, and automated report generation.",
+      },
     ]),
   },
 
@@ -97,7 +113,8 @@ export const translations = {
     paragraphs: same([
       "We deliver high-performance software for algorithmic trading, enterprise management, and web/mobile platforms.",
       "Our team prioritizes transparency and engineering quality, maintaining a track record of reliable project delivery.",
-      "We partner with businesses long-term to keep their systems modern, secure, and scalable."
+      "We partner with businesses long-term to keep their systems modern, secure, and scalable.",
+      "We continuously refine our internal tooling and frameworks to reduce development overhead, allowing us to roll out updates safely. By aligning our sprint cadence with clear client milestones, we remove project execution risks from the start."
     ]),
     image: same("https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80"),
   },
@@ -182,7 +199,7 @@ export const translations = {
     badge: same("Meet Our Founder"),
     name: same("Atul Nagane"),
     title: same("Founder & Chief Executive Officer"),
-    intro: same("serves as the Founder & Chief Executive Officer of Softtrades Technology Pvt Ltd, bringing strong expertise in software development, system architecture, and scalable technology solutions. With a clear vision for building high-performance digital systems, he has been instrumental in shaping the company's growth and technical direction."),
+    intro: same("serves as the Founder & Chief Executive Officer of Softtrades Technology Pvt Ltd, bringing strong expertise in software development, system architecture, and scalable technology solutions. With a clear vision for building high-performance digital systems, he has been instrumental in shaping the company's growth and technical direction. He establishes strict engineering milestones and code standards, ensuring every software delivery stands up to production-grade demands."),
     expertiseTitle: same("Core Expertise & Impact"),
     expertise: same([
       {
@@ -261,7 +278,7 @@ export const translations = {
     headline2: same("with Softtrades Technology"),
     subtitle: same("Join our engineering-driven team and work on trading, agri, mobile, and web products."),
     button: same("View Open Roles"),
-    trust: same("hr@softtrades.in  ·  Pune, Maharashtra, India  ·  Collaboration-first culture"),
+    trust: same("hello@softtrades.in  ·  Pune, Maharashtra, India  ·  Collaboration-first culture"),
   },
 
   footer: {

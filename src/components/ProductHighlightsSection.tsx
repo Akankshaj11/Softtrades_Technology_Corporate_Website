@@ -24,7 +24,7 @@ const ProductHighlightsSection = () => {
   const screens = t.screens[lang];
 
   return (
-    <section className="py-28 px-4 gradient-bg relative overflow-hidden">
+    <section className="py-28 px-4 bg-transparent relative overflow-hidden">
       {/* Background Blur Effects */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/10 rounded-full blur-[100px]" />
@@ -43,7 +43,7 @@ const ProductHighlightsSection = () => {
           </span>
 
           <h2
-            className={`text-3xl md:text-5xl font-extrabold text-foreground mb-5 opacity-0 ${
+            className={`text-3xl md:text-5xl font-extrabold text-white mb-5 opacity-0 ${
               isVisible ? "animate-fade-up" : ""
             }`}
             style={{ animationDelay: "0.05s" }}
@@ -62,7 +62,7 @@ const ProductHighlightsSection = () => {
           </h2>
 
           <p
-            className={`text-muted-foreground max-w-2xl mx-auto text-lg opacity-0 ${
+            className={`text-slate-400 max-w-2xl mx-auto text-lg opacity-0 ${
               isVisible ? "animate-fade-up" : ""
             }`}
             style={{ animationDelay: "0.1s" }}
@@ -82,7 +82,7 @@ const ProductHighlightsSection = () => {
               style={{ animationDelay: `${0.15 + i * 0.12}s` }}
             >
               {/* Image */}
-              <div className="soft-frame mx-auto w-[220px] md:w-[200px] lg:w-[240px] rounded-[2rem] overflow-hidden mb-6 hover:scale-105 transition-transform duration-500 bg-background/60 aspect-[4/3]">
+              <div className="mx-auto w-[220px] md:w-[200px] lg:w-[240px] rounded-lg border border-slate-800 overflow-hidden mb-6 hover:scale-105 transition-transform duration-500 bg-[#0a152e] aspect-[4/3]">
                 <img
                   src={imgs[i].src}
                   alt={imgs[i].alt}
@@ -91,12 +91,12 @@ const ProductHighlightsSection = () => {
               </div>
 
               {/* Title */}
-              <h3 className="text-base font-bold text-foreground mb-2">
+              <h3 className="text-base font-bold text-white mb-2">
                 {s.title}
               </h3>
 
               {/* Description */}
-              <p className="text-muted-foreground text-sm leading-relaxed max-w-[260px] mx-auto">
+              <p className="text-slate-400 text-sm leading-relaxed max-w-[260px] mx-auto">
                 {s.description}
               </p>
             </div>

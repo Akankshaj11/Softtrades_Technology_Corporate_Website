@@ -114,14 +114,14 @@ const WhyClientsTrustUs = () => {
           >
             Why Clients Trust Us
           </h2>
-          <p 
+          {/* <p 
             className={`mt-4 text-lg text-slate-400 max-w-2xl mx-auto ${
               isInView ? "animate-fadeIn" : "opacity-0"
             }`}
             style={{ animationDelay: isInView ? "0.25s" : undefined }}
           >
             We combine speed, quality, and reliability to deliver exceptional software solutions that exceed expectations.
-          </p>
+          </p> */}
         </div>
 
         <div className="mb-16 grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-8 items-stretch">
