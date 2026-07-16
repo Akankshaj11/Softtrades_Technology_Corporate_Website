@@ -59,10 +59,13 @@ const AnimatedStat = ({ value, label }: HeroStat) => {
   return (
     <div
       ref={ref}
-      className="min-w-0 rounded-2xl border border-white/15 bg-white/10 px-2 py-2 text-center shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-white/15 sm:px-3 sm:py-3"
+      className="min-w-0 rounded-lg border border-white/50 bg-gradient-to-br from-white/[0.28] to-white/[0.12] px-2 py-4 text-center shadow-md backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-1 hover:from-white/[0.38] hover:to-white/[0.20] hover:border-white/70 shadow-[inset_0_1px_3px_rgba(255,255,255,0.4)] relative overflow-hidden sm:px-3 sm:py-5"
     >
-      <div className="text-base font-black leading-none text-white sm:text-xl">{display}</div>
-      <div className="mt-1 text-[9px] font-medium leading-tight text-white/75 sm:text-xs">{label}</div>
+      {/* Permanent Top Blue Accent Line */}
+      <div className="absolute top-0 left-0 right-0 h-[3px] bg-primary" />
+      
+      <div className="text-xl font-black leading-none text-white sm:text-2xl mb-1.5 transition-all duration-300">{display}</div>
+      <div className="text-[9px] font-bold uppercase tracking-wider text-slate-200/80 sm:text-[10px] leading-tight">{label}</div>
     </div>
   );
 };
@@ -111,7 +114,7 @@ const PageHero = ({
         className={`relative z-10 mx-auto flex max-w-7xl items-center h-full w-full pt-16 md:pt-20 ${reverse ? "justify-end" : "justify-start"}`}
       >
         <div className="max-w-3xl space-y-5 md:space-y-8 pb-16 md:pb-20">
-          <div className="inline-flex animate-fade-in items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white shadow-lg backdrop-blur-md">
+          <div className="inline-flex animate-fade-in items-center rounded-lg border border-white/30 bg-gradient-to-br from-white/[0.20] to-white/[0.08] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-md backdrop-blur-md shadow-[inset_0_1px_2px_rgba(255,255,255,0.2)]">
             <span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-primary" />
             {eyebrow}
           </div>
@@ -141,7 +144,7 @@ const PageHero = ({
           <div className="flex animate-fade-up flex-col gap-3 sm:flex-row" style={{ animationDelay: "0.14s" }}>
             <Link
               to={primaryCta.href}
-              className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl sm:w-auto sm:px-6 sm:py-3.5"
+              className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl sm:w-auto sm:px-6 sm:py-3.5"
             >
               <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
               <span className="relative flex items-center gap-2">
@@ -152,7 +155,7 @@ const PageHero = ({
             {secondaryCta && (
               <Link
                 to={secondaryCta.href}
-                className="inline-flex w-full items-center justify-center rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-bold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/20 sm:w-auto sm:px-6 sm:py-3.5"
+                className="inline-flex w-full items-center justify-center rounded-lg border border-white/50 bg-gradient-to-br from-white/[0.28] to-white/[0.12] px-4 py-2.5 text-sm font-bold text-white backdrop-blur-sm shadow-md shadow-[inset_0_1px_2px_rgba(255,255,255,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:border-white/70 hover:from-white/[0.38] hover:to-white/[0.20] sm:w-auto sm:px-6 sm:py-3.5"
               >
                 {secondaryCta.label}
               </Link>

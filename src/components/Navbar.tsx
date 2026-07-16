@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { NavLink } from "@/components/NavLink";
 import { softtradesLogo } from "@/lib/branding";
 import { cn } from "@/lib/utils";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 const links = [
   { label: "Home", href: "/" },
@@ -37,9 +36,9 @@ const Navbar = () => {
     <nav
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        scrolled
-          ? "border-b border-accent-foreground/10 bg-accent/95 py-3 shadow-lg backdrop-blur-xl"
-          : "bg-accent py-4 shadow-md",
+        scrolled || open
+          ? "border-b border-blue-800/30 bg-blue-900 py-3 shadow-lg"
+          : "bg-transparent py-5 border-b border-transparent shadow-none",
       )}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6">
@@ -56,18 +55,15 @@ const Navbar = () => {
             <NavLink
               key={l.href}
               to={l.href}
-              className="nav-link-item relative px-3 py-2 text-sm font-semibold text-accent-foreground/80 transition-colors hover:text-accent-foreground"
-              activeClassName="text-accent-foreground"
+              className="nav-link-item relative px-3 py-2 text-sm font-semibold text-white/80 transition-colors hover:text-white"
+              activeClassName="text-white font-extrabold"
             >
               {l.label}
             </NavLink>
           ))}
-          <div className="ml-4 flex items-center">
-            <LanguageSwitcher scrolled={scrolled} />
-          </div>
           <Link
             to="/contact"
-            className="ml-4 inline-flex items-center rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:opacity-95 hover:shadow-md"
+            className="ml-4 inline-flex items-center rounded-lg bg-white px-6 py-2.5 text-sm font-bold text-blue-900 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/95 hover:shadow-md"
           >
             Contact Us
           </Link>
@@ -75,7 +71,7 @@ const Navbar = () => {
 
         <button
           type="button"
-          className="rounded-lg p-2 text-accent-foreground transition-colors hover:bg-accent-foreground/10 md:hidden"
+          className="rounded-lg p-2 text-white transition-colors hover:bg-white/10 md:hidden"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
@@ -86,7 +82,7 @@ const Navbar = () => {
 
       <div
         className={cn(
-          "overflow-hidden border-t border-accent-foreground/10 bg-accent/98 backdrop-blur-xl transition-all duration-300 md:hidden",
+          "overflow-hidden border-t border-blue-800/30 bg-blue-900 transition-all duration-300 md:hidden",
           open ? "max-h-[480px] opacity-100" : "max-h-0 opacity-0 border-transparent",
         )}
       >
@@ -96,19 +92,16 @@ const Navbar = () => {
               key={l.href}
               to={l.href}
               onClick={() => setOpen(false)}
-              className="block rounded-xl px-3 py-3 font-medium text-accent-foreground transition-colors hover:bg-accent-foreground/10"
-              activeClassName="bg-accent-foreground/10 text-primary"
+              className="block rounded-xl px-3 py-3 font-medium text-white/80 transition-colors hover:bg-white/10"
+              activeClassName="bg-white/10 text-white font-bold"
             >
               {l.label}
             </NavLink>
           ))}
-          <div className="flex justify-center py-3 border-t border-accent-foreground/10 mt-3">
-            <LanguageSwitcher scrolled={true} />
-          </div>
           <Link
             to="/contact"
             onClick={() => setOpen(false)}
-            className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-primary py-3.5 font-semibold text-primary-foreground"
+            className="mt-4 inline-flex w-full items-center justify-center rounded-lg bg-white py-3.5 font-semibold text-blue-900"
           >
             Contact Us
           </Link>

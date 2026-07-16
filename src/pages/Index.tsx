@@ -1,11 +1,10 @@
 import SiteShell from "@/components/SiteShell";
 import PageHero from "@/components/PageHero";
-import ExploreSection from "@/components/ExploreSection";
 import WhyChooseUsSection from "@/components/WhyChooseUsSection";
 import WhyClientsTrustUs from "@/components/WhyClientsTrustUs";
 import { testimonials, processSteps, technologyStack } from "@/content/siteData";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { useState, useEffect } from "react";
+import { useState, useEffect, Fragment } from "react";
 import { FaAws } from "react-icons/fa6";
 import {
   SiGit,
@@ -54,6 +53,23 @@ const Index = () => {
 
     return () => clearInterval(interval);
   }, [isTimelineVisible]);
+
+  const [highlightedNode, setHighlightedNode] = useState(0);
+
+  // Sync highlightedNode with activeNode after a delay to match line transition
+  useEffect(() => {
+    // Unhighlight the previous card instantly as the transition begins
+    setHighlightedNode(-1);
+
+    if (activeNode === 0) {
+      setHighlightedNode(0);
+      return;
+    }
+    const timer = setTimeout(() => {
+      setHighlightedNode(activeNode);
+    }, 500); // 500ms matches the moment the sliding line touches the next card's left edge (approx 57% of 1s transition)
+    return () => clearTimeout(timer);
+  }, [activeNode]);
   return (
     <SiteShell animatePage={false}>
       <PageHero
@@ -70,195 +86,187 @@ const Index = () => {
         secondaryCta={{ label: "View Projects", href: "/projects" }}
       />
 
-      <ExploreSection />
+      <div className="bg-gradient-to-b from-[#0a152e] to-[#020813]">
+        <WhyChooseUsSection />
 
-      <WhyChooseUsSection />
+        <hr className="border-white/40 max-w-7xl mx-auto" />
 
-      <WhyClientsTrustUs />
+        <WhyClientsTrustUs />
 
-      {/* Our Process Timeline - Carousel */}
-      <section ref={timelineRef} className="px-4 py-24 bg-gradient-to-b from-blue-50 to-blue-100 overflow-hidden">
-        <div className={`mx-auto max-w-7xl transition-all duration-750 transform ${
+        <hr className="border-white/40 max-w-7xl mx-auto" />
+
+        {/* Our Process Timeline - Slide Section */}
+        <section ref={timelineRef} className="px-4 py-24 bg-transparent overflow-hidden text-slate-200 relative min-h-[550px] flex flex-col justify-center">
+        <div className={`mx-auto w-full max-w-7xl relative z-10 transition-all duration-750 transform ${
           isTimelineVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
         }`}>
+          
           <div className="mb-12 text-center">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary">Our Methodology</p>
-            <h2 className="text-3xl font-black tracking-tight text-foreground md:text-4xl">How We Work With You</h2>
-          </div>
-          
-          {/* Timeline Nodes & Connecting Line (Desktop) */}
-          <div className="hidden md:block relative w-full pt-10 pb-28">
-            {/* Background Line (connects all nodes) */}
-            <div className="absolute left-6 right-6 top-[34px] h-1 -translate-y-1/2 bg-border/40 rounded-full" />
-            
-            {/* Active Colored Progress Line */}
-            <div 
-              className={`absolute left-6 top-[34px] h-1 -translate-y-1/2 rounded-full transition-all duration-700 ease-in-out ${
-                activeNode === 5 ? "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" : "bg-primary shadow-[0_0_8px_rgba(59,130,246,0.5)]"
-              }`}
-              style={{ width: `calc(${(activeNode / 5) * 100}% - 0px)` }}
-            />
-            
-            {/* Nodes Row */}
-            <div className="relative flex justify-between items-center w-full">
-              {processSteps.map((step, index) => {
-                const isActive = index <= activeNode;
-                const isCurrent = index === activeNode;
-                const isLastNode = index === 5;
-                
-                // Color config
-                let nodeBorderColor = "border-border/60 text-muted-foreground bg-transparent";
-                if (isActive) {
-                  nodeBorderColor = isLastNode ? "border-emerald-500 text-emerald-500 bg-transparent" : "border-primary text-primary bg-transparent";
-                }
-                
-                let activeNodeBg = "";
-                if (isCurrent) {
-                  activeNodeBg = isLastNode ? "bg-emerald-500 text-white animate-pulse-ring" : "bg-primary text-white";
-                }
-
-                return (
-                  <div key={index} className="flex flex-col items-center group relative w-1/6">
-                    {/* Node circle */}
-                    <button
-                      onClick={() => setActiveNode(index)}
-                      className={`relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 font-extrabold text-sm transition-all duration-500 ${nodeBorderColor} ${activeNodeBg} hover:scale-110`}
-                    >
-                      {/* Pulse Ring for active node */}
-                      {isCurrent && (
-                        <span className={`absolute inset-0 rounded-full animate-pulse-ring ${
-                          isLastNode ? "bg-emerald-500/30" : "bg-primary/30"
-                        }`} />
-                      )}
-                      {step.number}
-                    </button>
-
-                    {/* Step Content */}
-                    <div className="absolute top-16 flex flex-col items-center text-center w-[170px] px-2">
-                      <h4 className={`font-extrabold text-sm transition-colors duration-300 ${
-                        isCurrent ? (isLastNode ? "text-emerald-600" : "text-primary") : "text-foreground"
-                      }`}>
-                        {step.title}
-                      </h4>
-                      <p className="text-muted-foreground text-[11px] mt-1.5 leading-relaxed">
-                        {step.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <h2 className="text-3xl font-black tracking-tight text-white md:text-4xl">How We Work With You</h2>
           </div>
 
-          {/* Timeline Nodes & Connecting Line (Mobile) */}
-          <div className="md:hidden relative w-full pl-6 py-4">
-            {/* Background Line (Vertical) */}
-            <div className="absolute left-6 top-6 bottom-6 w-1 -translate-x-1/2 bg-border/40 rounded-full" />
+          {/* Scrolling Horizontal Timeline Track */}
+          <div 
+            className="relative w-full flex flex-col md:flex-row items-center justify-between z-10"
+          >
+            {processSteps.map((step, index) => {
+              const isActive = index <= activeNode;
+              const isCurrent = index === highlightedNode;
+              const isLastNode = index === 5;
 
-            {/* Active Colored Progress Line (Vertical) */}
-            <div 
-              className={`absolute left-6 top-6 w-1 -translate-x-1/2 rounded-full transition-all duration-700 ease-in-out ${
-                activeNode === 5 ? "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" : "bg-primary shadow-[0_0_8px_rgba(59,130,246,0.5)]"
-              }`}
-              style={{ height: `calc(${(activeNode / 5) * 100}% - 0px)` }}
-            />
+              // Card styling based on active state (copied from Why Choose Us!)
+              let cardBorderClass = "border-slate-850 shadow-sm";
+              let cardBgClass = "bg-[#0a152e]"; // Solid dark blue background to hide the line behind the card
+              let badgeBorderClass = "border-slate-700 text-slate-400 bg-[#0a152e]";
+              let badgeGlow = "";
 
-            {/* Nodes Stack */}
-            <div className="relative space-y-8">
-              {processSteps.map((step, index) => {
-                const isActive = index <= activeNode;
-                const isCurrent = index === activeNode;
-                const isLastNode = index === 5;
-
-                // Color config
-                let nodeBorderColor = "border-border/60 text-muted-foreground bg-transparent";
-                if (isActive) {
-                  nodeBorderColor = isLastNode ? "border-emerald-500 text-emerald-500 bg-transparent" : "border-primary text-primary bg-transparent";
+              if (isCurrent) {
+                if (isLastNode) {
+                  cardBorderClass = "border-emerald-500/50 shadow-[0_8px_30px_rgba(16,185,129,0.15)] shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.15)]";
+                  cardBgClass = "bg-[#0b281f]"; // Solid dark emerald blue background
+                  badgeBorderClass = "border-emerald-500 text-emerald-400 bg-[#0b281f]";
+                  badgeGlow = "shadow-[0_0_12px_rgba(16,185,129,0.4)]";
+                } else {
+                  cardBorderClass = "border-primary/50 shadow-[0_8px_30px_rgba(59,130,246,0.15)] shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.15)]";
+                  cardBgClass = "bg-[#14264e]"; // Solid dark blue active background
+                  badgeBorderClass = "border-primary text-primary bg-[#14264e]";
+                  badgeGlow = "shadow-[0_0_12px_rgba(59,130,246,0.4)]";
                 }
-                
-                let activeNodeBg = "";
-                if (isCurrent) {
-                  activeNodeBg = isLastNode ? "bg-emerald-500 text-white" : "bg-primary text-white";
-                }
+              }
 
-                return (
-                  <div key={index} className="flex gap-6 items-start relative z-10">
-                    {/* Node circle */}
-                    <button
-                      onClick={() => setActiveNode(index)}
-                      className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 font-extrabold text-sm transition-all duration-500 ${nodeBorderColor} ${activeNodeBg} hover:scale-105`}
-                    >
-                      {isCurrent && (
-                        <span className={`absolute inset-0 rounded-full animate-pulse-ring ${
-                          isLastNode ? "bg-emerald-500/30" : "bg-primary/30"
-                        }`} />
-                      )}
-                      {step.number}
-                    </button>
-
-                    {/* Step Content */}
-                    <div className="pt-1">
-                      <h4 className={`font-extrabold text-base transition-colors duration-300 ${
-                        isCurrent ? (isLastNode ? "text-emerald-600" : "text-primary") : "text-foreground"
-                      }`}>
-                        {step.title}
-                      </h4>
-                      <p className="text-muted-foreground text-xs mt-1 leading-relaxed">
-                        {step.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Technology Stack */}
-      <section className="px-4 py-24 bg-gradient-to-b from-background to-slate-50">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-12 text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary">Technology & Tools</p>
-            <h2 className="text-3xl font-black tracking-tight text-foreground md:text-4xl">Built With Modern Standards</h2>
-          </div>
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12">
-            {technologyStack.map((tech, index) => {
-              const IconComponent = iconMap[tech.icon as keyof typeof iconMap];
-              const isActive = activeTech === index;
               return (
-                <button
-                  key={tech.name}
-                  type="button"
-                  onClick={() => setActiveTech(isActive ? null : index)}
-                  className={`group relative flex flex-col items-center justify-center rounded-2xl p-4 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                    isActive ? "scale-110 bg-primary/10 ring-2 ring-primary/30" : "hover:scale-110"
-                  }`}
-                  aria-pressed={isActive}
-                  aria-label={tech.name}
-                >
-                  {IconComponent && (
-                    <IconComponent
-                      size={48}
-                      className={`transition-colors duration-300 ${
-                        isActive ? "text-primary" : "text-foreground/70 group-hover:text-primary"
-                      }`}
-                    />
-                  )}
-
-                  <span
-                    className={`mt-2 text-xs font-semibold transition-all duration-300 ${
-                      isActive ? "text-primary opacity-100" : "text-muted-foreground opacity-0 group-hover:opacity-100"
-                    }`}
+                <Fragment key={index}>
+                  {/* Card Element */}
+                  <button
+                    data-step-index={index}
+                    onClick={() => setActiveNode(index)}
+                    className={`w-[280px] md:w-[155px] lg:w-[185px] h-[240px] md:h-[260px] shrink-0 rounded-lg p-6 border flex flex-col justify-between items-center text-center transition-all duration-500 select-none relative z-10 focus:outline-none ${cardBorderClass} ${cardBgClass} ${isCurrent ? 'scale-105' : 'scale-95'}`}
                   >
-                    {tech.name}
-                  </span>
-                </button>
+                    {/* Top Accent Gradient Line */}
+                    <div className={`absolute top-0 left-0 right-0 h-[4px] transition-all duration-500 rounded-t-lg ${
+                      isCurrent ? "bg-gradient-to-r from-primary via-blue-500 to-cyan-400" : "bg-transparent"
+                    }`} />
+
+                    {/* Card Title */}
+                    <h3 className={`text-base md:text-sm font-extrabold tracking-tight transition-colors duration-300 ${isCurrent ? 'text-white' : 'text-slate-300'}`}>
+                      {step.title}
+                    </h3>
+
+                    {/* Step Badge Centered */}
+                    <div className={`flex h-10 w-10 items-center justify-center rounded-full border-2 font-black text-xs transition-all duration-500 relative z-20 ${badgeBorderClass} ${badgeGlow}`}>
+                      {isCurrent && (
+                        <span className={`absolute inset-0 rounded-full animate-pulse-ring ${
+                          isLastNode ? "bg-emerald-500/30" : "bg-primary/30"
+                        }`} />
+                      )}
+                      {step.number}
+                    </div>
+
+                    {/* Card Description */}
+                    <p className={`text-xs md:text-[11px] leading-relaxed md:leading-normal max-w-[240px] transition-colors duration-300 ${isCurrent ? 'text-slate-200' : 'text-slate-400'}`}>
+                      {step.description}
+                    </p>
+                  </button>
+
+                  {/* Inter-card Gap Connecting Line (Rendered only between cards, up to index 4) */}
+                  {index < 5 && (
+                    <>
+                      {/* Desktop Horizontal Line */}
+                      <div className="hidden md:block h-[3px] flex-grow min-w-[12px] bg-slate-800 relative rounded-full z-0 mx-2">
+                        <div 
+                          className={`absolute left-0 top-0 bottom-0 transition-all duration-1000 ease-in-out rounded-full ${
+                            activeNode === 5 && index === 4 ? "bg-emerald-500 shadow-[0_0_8px_#10b981]" : "bg-primary shadow-[0_0_8px_#3b82f6]"
+                          }`}
+                          style={{ width: activeNode >= index + 1 ? "100%" : "0%" }}
+                        />
+                      </div>
+                      
+                      {/* Mobile Vertical Line */}
+                      <div className="md:hidden w-[3px] h-12 bg-slate-800 relative rounded-full z-0 my-2">
+                        <div 
+                          className={`absolute top-0 left-0 right-0 transition-all duration-1000 ease-in-out rounded-full ${
+                            activeNode === 5 && index === 4 ? "bg-emerald-500 shadow-[0_0_8px_#10b981]" : "bg-primary shadow-[0_0_8px_#3b82f6]"
+                          }`}
+                          style={{ height: activeNode >= index + 1 ? "100%" : "0%" }}
+                        />
+                      </div>
+                    </>
+                  )}
+                </Fragment>
               );
             })}
           </div>
+
+          {/* Dot Indicators */}
+          <div className="flex justify-center gap-3 mt-6">
+            {processSteps.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setActiveNode(index)}
+                className={`h-3 rounded-full transition-all duration-300 ${
+                  index === activeNode ? (index === 5 ? "bg-emerald-500 w-10" : "bg-primary w-10") : "bg-slate-800 w-3 hover:bg-slate-700"
+                }`}
+                aria-label={`Go to step ${index + 1}`}
+              />
+            ))}
+          </div>
         </div>
       </section>
+
+      <hr className="border-white/40 max-w-7xl mx-auto" />
+
+        {/* Technology Stack */}
+        <section className="px-4 py-24 bg-transparent text-white">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-12 text-center">
+              <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary">Technology & Tools</p>
+              <h2 className="text-3xl font-black tracking-tight text-white md:text-4xl">Built With Modern Standards</h2>
+            </div>
+            <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8">
+              {technologyStack.map((tech, index) => {
+                const IconComponent = iconMap[tech.icon as keyof typeof iconMap];
+                const isActive = activeTech === index;
+                return (
+                  <button
+                    key={tech.name}
+                    type="button"
+                    onClick={() => setActiveTech(isActive ? null : index)}
+                    className={`group relative flex flex-col items-center justify-center rounded-lg border w-28 h-28 sm:w-32 sm:h-32 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary overflow-hidden shadow-md hover:shadow-lg ${
+                      isActive 
+                        ? "scale-105 bg-slate-900 border-primary/50 shadow-[0_8px_30px_rgba(59,130,246,0.15)]" 
+                        : "bg-slate-950/40 border-slate-850 hover:border-slate-800 hover:bg-slate-900/40"
+                    }`}
+                    aria-pressed={isActive}
+                    aria-label={tech.name}
+                  >
+                    {/* Permanent Top Blue Accent Line */}
+                    <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-primary" />
+
+                    {IconComponent && (
+                      <IconComponent
+                        size={40}
+                        className={`transition-colors duration-300 ${
+                          isActive ? "text-primary scale-110" : "text-slate-400 group-hover:text-primary group-hover:scale-110"
+                        }`}
+                      />
+                    )}
+
+                    <span
+                      className={`mt-3 text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
+                        isActive ? "text-primary" : "text-slate-400 group-hover:text-primary"
+                      }`}
+                    >
+                      {tech.name}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+      </div>
     </SiteShell>
   );
 };

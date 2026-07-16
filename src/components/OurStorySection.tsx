@@ -9,22 +9,8 @@ const OurStorySection = () => {
     <section id="our-story" className="py-12 px-4 bg-muted/40">
       <div ref={ref} className="max-w-7xl mx-auto">
         <div className="grid gap-12 md:grid-cols-2 items-center">
-          {/* Right: Image */}
-          <div
-            className={`overflow-hidden rounded-2xl opacity-0 ${
-              isVisible ? "animate-fade-up" : ""
-            }`}
-            style={{ animationDelay: "0.15s" }}
-          >
-            <img
-              src={t.image.en}
-              alt="Softtrades Technology journey"
-              className="w-full h-full object-cover aspect-square"
-            />
-          </div>
-
           {/* Left: Text Content */}
-          <div className="space-y-6">
+          <div className="space-y-6 order-1">
             <span
               className={`inline-block text-sm font-semibold text-primary uppercase tracking-wider opacity-0 ${
                 isVisible ? "animate-fade-up" : ""
@@ -52,6 +38,20 @@ const OurStorySection = () => {
                 </p>
               ))}
             </div>
+          </div>
+
+          {/* Right: Image */}
+          <div
+            className={`overflow-hidden rounded-2xl opacity-0 order-2 ${
+              isVisible ? "animate-fade-up" : ""
+            }`}
+            style={{ animationDelay: "0.15s" }}
+          >
+            <img
+              src={t.image.en}
+              alt="Softtrades Technology journey"
+              className="w-full h-full object-cover aspect-square"
+            />
           </div>
         </div>
       </div>

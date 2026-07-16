@@ -1,7 +1,7 @@
 
 
 
-import { Rocket, Zap, Users } from "lucide-react";
+import { Rocket, Zap, Users, Shield, Cpu, Award, Clock, CheckCircle } from "lucide-react";
 // import laptopTradingImg from "@/assets/laptop_trading.png";
 import softtrades1 from "@/assets/softtrades1.jpeg";
 import softtrades2 from "@/assets/softtrades2.jpeg";
@@ -97,6 +97,21 @@ export const whyChooseUs = [
     icon: Users,
     title: "Dedicated Expert Support",
     description: "We provide long-term support and partnership to ensure your software evolves with your business needs.",
+  },
+  {
+    icon: Shield,
+    title: "Security & Compliance",
+    description: "We implement industry-standard encryption and security protocols to safeguard your intellectual property and data.",
+  },
+  {
+    icon: Cpu,
+    title: "Cutting-Edge Technology",
+    description: "We leverage modern tech stacks, frameworks, and architecture to future-proof your digital investments.",
+  },
+  {
+    icon: Award,
+    title: "Scalability & Growth",
+    description: "Our designs and infrastructure scale seamlessly, allowing your systems to expand alongside your client base.",
   },
 ] as const;
 
@@ -272,4 +287,27 @@ export const technologyStack = [
   { name: "GraphQL", icon: "SiGraphql" },
   { name: "Tailwind CSS", icon: "SiTailwindcss" },
   { name: "Git", icon: "SiGit" },
+] as const;
+
+export const trustFeatures = [
+  {
+    icon: Zap,
+    title: "2x Faster Delivery",
+    description: "Our streamlined agile methodology and pre-built modular components accelerate time-to-market.",
+  },
+  {
+    icon: Clock,
+    title: "99.9% System Uptime",
+    description: "We construct high-availability cloud infrastructure designed for resilient, zero-downtime operations.",
+  },
+  {
+    icon: Users,
+    title: "Client-Centric Model",
+    description: "We run on predictable milestones, direct communication, and completely transparent feedback loops.",
+  },
+  {
+    icon: Shield,
+    title: "Enterprise-Grade Security",
+    description: "Every deployment undergoes strict security audits, secure API integrations, and robust data protection.",
+  },
 ] as const;
