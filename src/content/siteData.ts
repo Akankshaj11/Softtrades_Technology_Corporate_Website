@@ -48,6 +48,9 @@ import agrroai2 from "@/assets/agrroai2.png";
 import agrroai3 from "@/assets/agrroai3.png";
 import agrroai4 from "@/assets/agrroai4.png";
 import agrroai5 from "@/assets/agrroai5.png";
+import fxsofttrades1 from "@/assets/fxsofttrades1.png";
+import fxsofttrades2 from "@/assets/fxsofttrades2.png";
+import fxsofttrades3 from "@/assets/fxsofttrades3.png";
 
 export const navigation = [
   { label: "Home", href: "/" },
@@ -183,6 +186,16 @@ export const projectCards = [
     url: "https://softtrades.in/",
   },
   {
+    title: "FX SoftTrades - Forex Gold Backtesting Tool",
+    description: "A high-precision historical backtesting suite designed for forex and spot gold (XAUUSD) trading strategies, enabling quants and traders to validate strategy performance.",
+    images: [fxsofttrades1, fxsofttrades2, fxsofttrades3],
+    initialIndex: 0,
+    tag: "Web Application",
+    metrics: ["XAUUSD & Forex focus", "Tick-level simulation", "Advanced drawdown stats"],
+    details: "Integrates historical tick data for currency pairs and gold. Features customizable spreads, slippage models, and leverage ratios, generating detailed performance analytics and equity curve visualizations.",
+    url: "https://fx.softtrades.in",
+  },
+  {
     title: "BudgetCar - Pre-Owned Vehicle Marketplace",
     description: "A modern pre-owned vehicle listing platform featuring Firebase auth, Firestore syncing, and Cloudinary media uploads.",
     images: [budgetcar1, budgetcar2, budgetcar3, budgetcar4, budgetcar5, budgetcar6, budgetcar7, budgetcar8],
@@ -227,19 +240,19 @@ export const projectCards = [
 export const reviews = [
   {
     name: "Kaushal Tolani",
-    company: "FinEdge Markets",
+    company: "Incomax",
     rating: 5,
     quote: "The team kept delivery predictable, transparent, and technically sound from the first workshop to launch.",
   },
   {
     name: "Mahesh Tad",
-    company: "AgroPulse Systems",
+    company: "Matoshri Agro",
     rating: 5,
     quote: "We got a polished product and practical communication. Every milestone was easy to track and approve.",
   },
   {
-    name: "Kavita Rao",
-    company: "TradeCore Studio",
+    name: "Ajay",
+    company: "BudgetCarHub",
     rating: 4,
     quote: "Softtrades handled both the engineering and the presentation layer like a mature product team.",
   },
@@ -255,21 +268,21 @@ export const contactMethods = [
 export const testimonials = [
   {
     name: "Kaushal Tolani",
-    company: "FinEdge Markets",
+    company: "Incomax",
     rating: 5,
     quote: "Delivered a high-performance trading platform exceeding our expectations. Exceptional responsiveness and business alignment.",
     role: "Operations Director",
   },
   {
     name: "Mahesh Tad",
-    company: "AgroPulse Systems",
+    company: "Matoshri Agro",
     rating: 5,
     quote: "Turned our startup vision into a robust, scalable product. Easy milestone tracking and clean engineering.",
     role: "Founder",
   },
   {
-    name: "Kavita Rao",
-    company: "TradeCore Studio",
+    name: "Ajay",
+    company: "BudgetCarHub",
     rating: 4,
     quote: "Outstanding technical expertise and attention to detail. Highly recommended for complex software initiatives.",
     role: "Product Lead",

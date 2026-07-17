@@ -1,10 +1,10 @@
 import SiteShell from "@/components/SiteShell";
 import { projectCards } from "@/content/siteData";
-import laptopTradingImg from "@/assets/laptop_trading.png";
 import { useState, useEffect } from "react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const ProjectCard = ({ project, onImageClick }: { project: any; onImageClick: (index: number) => void }) => {
+  const { ref, isVisible } = useScrollAnimation(0.05);
   const images = "images" in project ? (project as any).images : [(project as any).image];
   const initialIndex = (project as any).initialIndex || 0;
   const [index, setIndex] = useState(initialIndex);
@@ -14,7 +14,12 @@ const ProjectCard = ({ project, onImageClick }: { project: any; onImageClick: (i
   const next = () => setIndex((i) => (i + 1) % len);
 
   return (
-    <article className="h-full overflow-hidden rounded-lg border border-slate-800 bg-[#0a152e] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:bg-[#14264e] hover:border-primary/30">
+    <article
+      ref={ref}
+      className={`h-full overflow-hidden rounded-lg border border-slate-800 bg-[#0a152e] shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:bg-[#14264e] hover:border-primary/30 opacity-0 ${
+        isVisible ? "animate-fade-up" : ""
+      }`}
+    >
       <div className="grid h-full gap-0 md:grid-cols-[0.95fr_1.05fr]">
         <div className="relative w-full overflow-hidden bg-slate-950 md:min-h-[320px] max-md:flex max-md:items-center max-md:justify-center max-md:aspect-[6/5] max-sm:aspect-[16/10] max-md:p-1">
           <img
@@ -315,7 +320,7 @@ const Lightbox = ({
 };
 
 const Projects = () => {
-  const { ref, isVisible } = useScrollAnimation();
+  const { ref, isVisible } = useScrollAnimation(0.05);
   const [activeLightbox, setActiveLightbox] = useState<{
     images: string[];
     index: number;
@@ -325,29 +330,14 @@ const Projects = () => {
   return (
     <SiteShell animatePage={false}>
       <div className="bg-gradient-to-b from-[#0a152e] to-[#020813] min-h-screen text-slate-200">
-        {/* Custom Hero for Projects Page */}
-        <section ref={ref} className="px-4 pt-24 pb-12 mt-12 bg-transparent">
+        <section id="projects" className="px-4 pt-36 pb-24">
           <div className="mx-auto max-w-7xl">
-            <div className="grid gap-12 md:grid-cols-2 items-center">
-              <div className={`relative overflow-hidden rounded-lg border border-[#1e293b]/50 opacity-0 h-[320px] sm:h-[380px] md:h-[420px] lg:h-[410px] w-full ${isVisible ? "animate-fade-up" : ""}`} style={{ animationDelay: "0.05s" }}>
-                <img src={laptopTradingImg} alt="Project showcase" className="w-full h-full object-cover" />
-              </div>
-              <div className={`space-y-6 opacity-0 ${isVisible ? "animate-fade-up" : ""}`} style={{ animationDelay: "0.12s" }}>
-                <div>
-                  <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary mb-2">Our Work</p>
-                  <h1 className="text-4xl md:text-5xl font-black tracking-tight text-white">Delivery Snapshots & Case Studies</h1>
-                </div>
-                <p className="text-lg text-slate-350 leading-relaxed">At Softtrades Technology, we take pride in developing scalable, reliable, and performance-driven software solutions tailored to unique business requirements. Our portfolio reflects our commitment to innovation, precision, and long-term client success across multiple industries. From enterprise platforms and trading systems to web and mobile applications, every project is built with a focus on quality, security, and user experience.</p>
-                <a href="#projects" className="inline-block bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">Explore Projects</a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <hr className="border-white/10 max-w-7xl mx-auto" />
-        <section id="projects" className="px-4 py-24">
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-16 flex flex-col gap-3 text-center max-w-2xl mx-auto">
+            <div
+              ref={ref}
+              className={`mb-12 flex flex-col gap-3 text-center max-w-2xl mx-auto opacity-0 ${
+                isVisible ? "animate-fade-up" : ""
+              }`}
+            >
               <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary">Featured Projects</p>
               <h2 className="text-3xl font-black tracking-tight text-white md:text-4xl">Proven software solutions engineered for business growth</h2>
             </div>
