@@ -3,24 +3,22 @@
 
 import { Rocket, Zap, Users, Shield, Cpu, Award, Clock, CheckCircle } from "lucide-react";
 // import laptopTradingImg from "@/assets/laptop_trading.png";
-import softtrades1 from "@/assets/softtrades1.jpeg";
-import softtrades2 from "@/assets/softtrades2.jpeg";
-import softtrades5 from "@/assets/softtrades5.jpeg";
-import softtrades6 from "@/assets/softtrades6.jpeg";
-import softtrades7 from "@/assets/softtrades7.jpeg";
-import softtrades8 from "@/assets/softtrades8.jpeg";
-import softtrades9 from "@/assets/softtrades9.jpeg";
-import softtrades10 from "@/assets/softtrades10.jpeg";
+import softtrades1 from "@/assets/softtrades1.png";
+import softtrades2 from "@/assets/softtrades2.png";
+import softtrades3 from "@/assets/softtrades3.png";
+import softtrades4 from "@/assets/softtrades4.png";
+import softtrades5 from "@/assets/softtrades5.png";
+import softtrades6 from "@/assets/softtrades6.png";
 import softysms1 from "@/assets/softysms1.jpeg";
 import softysms2 from "@/assets/softysms2.jpeg";
 import softysms3 from "@/assets/softysms3.jpeg";
 import softysms4 from "@/assets/softysms4.jpeg";
 import softysms5 from "@/assets/softysms5.jpeg";
-import matoshri1 from "@/assets/matoshri1.jpeg";
-import matoshri2 from "@/assets/matoshri2.jpeg";
-import matoshri3 from "@/assets/matoshri3.jpeg";
-import matoshri4 from "@/assets/matoshri4.jpeg";
-import matoshri5 from "@/assets/matoshri5.jpeg";
+import matoshri1 from "@/assets/matoshri1.png";
+import matoshri2 from "@/assets/matoshri2.png";
+import matoshri3 from "@/assets/matoshri3.png";
+import matoshri4 from "@/assets/matoshri4.png";
+import matoshri5 from "@/assets/matoshri5.png";
 import incomax1 from "@/assets/incomax1.jpeg";
 import incomax2 from "@/assets/incomax2.jpeg";
 import incomax3 from "@/assets/incomax3.jpeg";
@@ -30,7 +28,26 @@ import priyankaBhosale from "@/assets/priyanka_bhosale.jpeg";
 import budgetcar1 from "@/assets/budgetcar1.png";
 import budgetcar2 from "@/assets/budgetcar2.png";
 import budgetcar3 from "@/assets/budgetcar3.png";
+import budgetcar4 from "@/assets/budgetcar4.png";
+import budgetcar5 from "@/assets/budgetcar5.png";
+import budgetcar6 from "@/assets/budgetcar6.png";
+import budgetcar7 from "@/assets/budgetcar7.png";
+import budgetcar8 from "@/assets/budgetcar8.png";
 import pocketflow1 from "@/assets/pocketflow1.png";
+import pocketflow2 from "@/assets/pocketflow2.png";
+import pocketflow3 from "@/assets/pocketflow3.png";
+import pocketflow4 from "@/assets/pocketflow4.png";
+import pocketflow5 from "@/assets/pocketflow5.png";
+import pocketflow6 from "@/assets/pocketflow6.png";
+import pocketflow7 from "@/assets/pocketflow7.png";
+import pocketflow8 from "@/assets/pocketflow8.png";
+import pocketflow9 from "@/assets/pocketflow9.png";
+import pocketflow10 from "@/assets/pocketflow10.png";
+import agrroai1 from "@/assets/agrroai1.png";
+import agrroai2 from "@/assets/agrroai2.png";
+import agrroai3 from "@/assets/agrroai3.png";
+import agrroai4 from "@/assets/agrroai4.png";
+import agrroai5 from "@/assets/agrroai5.png";
 
 export const navigation = [
   { label: "Home", href: "/" },
@@ -158,7 +175,7 @@ export const projectCards = [
   {
     title: "Softtrades - Automated Trading Platform",
     description: "A fully automated trading ecosystem designed for precision, consistency, and real-time execution.",
-    images: [softtrades8, softtrades1, softtrades2, softtrades5, softtrades6, softtrades7, softtrades9, softtrades10],
+    images: [softtrades1, softtrades2, softtrades3, softtrades4, softtrades5, softtrades6],
     initialIndex: 0,
     tag: "Website",
     metrics: ["25+ active traders", "99.9% uptime", "80% win ratio"],
@@ -168,7 +185,7 @@ export const projectCards = [
   {
     title: "BudgetCar - Pre-Owned Vehicle Marketplace",
     description: "A modern pre-owned vehicle listing platform featuring Firebase auth, Firestore syncing, and Cloudinary media uploads.",
-    images: [budgetcar1, budgetcar2, budgetcar3],
+    images: [budgetcar1, budgetcar2, budgetcar3, budgetcar4, budgetcar5, budgetcar6, budgetcar7, budgetcar8],
     initialIndex: 0,
     tag: "Web Application",
     metrics: ["150+ certified cars", "Real-time updates", "Cloud-based hosting"],
@@ -179,7 +196,7 @@ export const projectCards = [
     title: "Matoshri - Agro Consultancy Platform for Modern Farming",
     description: "Expert-driven agricultural guidance designed to improve yield, quality, and farm efficiency.",
     images: [matoshri1, matoshri2, matoshri3, matoshri4, matoshri5],
-    initialIndex: 2,
+    initialIndex: 0,
     tag: "Web Application",
     metrics: ["2k+ farmers supported", "95% farm success rate", "28% average yield growth"],
     details: "Built on practical field experience, delivering step-by-step guidance from soil preparation to harvest for consistent farm success.",
@@ -188,12 +205,22 @@ export const projectCards = [
   {
     title: "PocketFlow - Premium Personal Finance Workspace",
     description: "An interactive expense tracker and personal finance workspace with currency metrics and smart budgeting charts.",
-    images: [pocketflow1],
+    images: [pocketflow1, pocketflow2, pocketflow3, pocketflow4, pocketflow5, pocketflow6, pocketflow7, pocketflow8, pocketflow9, pocketflow10],
     initialIndex: 0,
     tag: "Web + Mobile Application",
     metrics: ["5K+ monthly flows", "Multi-currency stats", "4.9★ app rating"],
     details: "Designed for premium money management, featuring custom transaction ledgers, responsive budgeting categories, dynamic SVG charts, local data persistence, and progressive web app capabilities.",
     url: "https://pocketflow.vercel.app/",
+  },
+  {
+    title: "Agrro AI - Satellite Intelligence for Precision Agriculture",
+    description: "An agricultural monitoring platform leveraging satellite remote sensing to deliver field-level crop advisories.",
+    images: [agrroai1, agrroai2, agrroai3, agrroai4, agrroai5],
+    initialIndex: 0,
+    tag: "Web Application",
+    metrics: ["10k+ acres monitored", "Real-time NDVI alerts", "Field-level advisories"],
+    details: "Utilizes satellite-derived multispectral imagery to assess crop health, soil nitrogen levels, and moisture indexes without hardware, empowering growers and agribusinesses.",
+    url: "https://agrroai.com/",
   },
 ] as const;
 
