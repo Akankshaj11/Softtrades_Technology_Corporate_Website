@@ -19,9 +19,10 @@ import matoshri2 from "@/assets/matoshri2.png";
 import matoshri3 from "@/assets/matoshri3.png";
 import matoshri4 from "@/assets/matoshri4.png";
 import matoshri5 from "@/assets/matoshri5.png";
-import incomax1 from "@/assets/incomax1.jpeg";
-import incomax2 from "@/assets/incomax2.jpeg";
-import incomax3 from "@/assets/incomax3.jpeg";
+import incomax1 from "@/assets/incomax1.png";
+import incomax2 from "@/assets/incomax2.png";
+import incomax3 from "@/assets/incomax3.png";
+import incomax4 from "@/assets/incomax4.png";
 import founderimg from "@/assets/atul_nagane.jpeg";
 import teammate1 from "@/assets/akanksha_jedhe.png";
 import priyankaBhosale from "@/assets/priyanka_bhosale.jpeg";
@@ -194,6 +195,16 @@ export const projectCards = [
     metrics: ["XAUUSD & Forex focus", "Tick-level simulation", "Advanced drawdown stats"],
     details: "Integrates historical tick data for currency pairs and gold. Features customizable spreads, slippage models, and leverage ratios, generating detailed performance analytics and equity curve visualizations.",
     url: "https://fx.softtrades.in",
+  },
+  {
+    title: "Incomax - Real-Time Options Payoff Intelligence",
+    description: "Build multi-leg strategies on live NIFTY & BANKNIFTY chains, visualize expiry vs Black-Scholes expected P/L, automate risk rules, and sync everything to the cloud.",
+    images: [incomax1, incomax2, incomax3, incomax4],
+    initialIndex: 0,
+    tag: "Web Application",
+    metrics: ["NIFTY & BANKNIFTY live chains", "Black-Scholes P/L engine", "Cloud risk automation"],
+    details: "Trade smarter with real-time payoff intelligence. Build multi-leg strategies on live NIFTY & BANKNIFTY chains, visualize expiry vs Black-Scholes expected P/L, automate risk rules, and sync everything to the cloud — even when your browser is closed.",
+    url: "https://incomax.softtrades.in/",
   },
   {
     title: "BudgetCar - Pre-Owned Vehicle Marketplace",
