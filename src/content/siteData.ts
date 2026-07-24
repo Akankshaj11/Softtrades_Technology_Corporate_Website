@@ -204,7 +204,7 @@ export const projectCards = [
     tag: "Web Application",
     metrics: ["NIFTY & BANKNIFTY live chains", "Black-Scholes P/L engine", "Cloud risk automation"],
     details: "Trade smarter with real-time payoff intelligence. Build multi-leg strategies on live NIFTY & BANKNIFTY chains, visualize expiry vs Black-Scholes expected P/L, automate risk rules, and sync everything to the cloud — even when your browser is closed.",
-    url: "https://incomax.softtrades.in/",
+    url: "https://incomax.in/",
   },
   {
     title: "BudgetCar - Pre-Owned Vehicle Marketplace",
