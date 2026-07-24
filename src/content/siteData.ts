@@ -23,6 +23,12 @@ import incomax1 from "@/assets/incomax1.png";
 import incomax2 from "@/assets/incomax2.png";
 import incomax3 from "@/assets/incomax3.png";
 import incomax4 from "@/assets/incomax4.png";
+import incomax5 from "@/assets/incomax5.png";
+import incomax6 from "@/assets/incomax6.png";
+import incomax7 from "@/assets/incomax7.png";
+import incomax8 from "@/assets/incomax8.png";
+import incomax9 from "@/assets/incomax9.png";
+import incomax10 from "@/assets/incomax10.png";
 import founderimg from "@/assets/atul_nagane.jpeg";
 import teammate1 from "@/assets/akanksha_jedhe.png";
 import priyankaBhosale from "@/assets/priyanka_bhosale.jpeg";
@@ -52,6 +58,25 @@ import agrroai5 from "@/assets/agrroai5.png";
 import fxsofttrades1 from "@/assets/fxsofttrades1.png";
 import fxsofttrades2 from "@/assets/fxsofttrades2.png";
 import fxsofttrades3 from "@/assets/fxsofttrades3.png";
+import fxsofttrades4 from "@/assets/fxsofttrades4.png";
+import fxsofttrades5 from "@/assets/fxsofttrades5.png";
+import fxsofttrades6 from "@/assets/fxsofttrades6.png";
+import fxsofttrades7 from "@/assets/fxsofttrades7.png";
+import fxsofttrades8 from "@/assets/fxsofttrades8.png";
+import fxsofttrades9 from "@/assets/fxsofttrades9.png";
+import fxsofttrades10 from "@/assets/fxsofttrades10.png";
+import fxsofttrades11 from "@/assets/fxsofttrades11.png";
+import fxsofttrades12 from "@/assets/fxsofttrades12.png";
+import fxsofttrades13 from "@/assets/fxsofttrades13.png";
+import fxsofttrades14 from "@/assets/fxsofttrades14.png";
+import fxsofttrades15 from "@/assets/fxsofttrades15.png";
+import fxsofttrades16 from "@/assets/fxsofttrades16.png";
+import fxsofttrades17 from "@/assets/fxsofttrades17.png";
+import fxsofttrades18 from "@/assets/fxsofttrades18.png";
+import fxsofttrades19 from "@/assets/fxsofttrades19.png";
+import fxsofttrades20 from "@/assets/fxsofttrades20.png";
+import fxsofttrades21 from "@/assets/fxsofttrades21.png";
+import fxsofttrades22 from "@/assets/fxsofttrades22.png";
 
 export const navigation = [
   { label: "Home", href: "/" },
@@ -189,7 +214,30 @@ export const projectCards = [
   {
     title: "FX SoftTrades - Forex Gold Backtesting Tool",
     description: "A high-precision historical backtesting suite designed for forex and spot gold (XAUUSD) trading strategies, enabling quants and traders to validate strategy performance.",
-    images: [fxsofttrades1, fxsofttrades2, fxsofttrades3],
+    images: [
+      fxsofttrades1,
+      fxsofttrades2,
+      fxsofttrades3,
+      fxsofttrades4,
+      fxsofttrades5,
+      fxsofttrades6,
+      fxsofttrades7,
+      fxsofttrades8,
+      fxsofttrades9,
+      fxsofttrades10,
+      fxsofttrades11,
+      fxsofttrades12,
+      fxsofttrades13,
+      fxsofttrades14,
+      fxsofttrades15,
+      fxsofttrades16,
+      fxsofttrades17,
+      fxsofttrades18,
+      fxsofttrades19,
+      fxsofttrades20,
+      fxsofttrades21,
+      fxsofttrades22,
+    ],
     initialIndex: 0,
     tag: "Web Application",
     metrics: ["XAUUSD & Forex focus", "Tick-level simulation", "Advanced drawdown stats"],
@@ -199,7 +247,18 @@ export const projectCards = [
   {
     title: "Incomax - Real-Time Options Payoff Intelligence",
     description: "Build multi-leg strategies on live NIFTY & BANKNIFTY chains, visualize expiry vs Black-Scholes expected P/L, automate risk rules, and sync everything to the cloud.",
-    images: [incomax1, incomax2, incomax3, incomax4],
+    images: [
+      incomax1,
+      incomax2,
+      incomax3,
+      incomax4,
+      incomax5,
+      incomax6,
+      incomax7,
+      incomax8,
+      incomax9,
+      incomax10,
+    ],
     initialIndex: 0,
     tag: "Web Application",
     metrics: ["NIFTY & BANKNIFTY live chains", "Black-Scholes P/L engine", "Cloud risk automation"],
