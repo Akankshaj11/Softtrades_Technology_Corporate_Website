@@ -84,7 +84,7 @@ const ContactSection = () => {
               Get In Touch
             </span>
             <h2
-              className={`text-3xl md:text-5xl font-black text-white tracking-tight mb-4 opacity-0 ${
+              className={`text-2xl md:text-4xl font-black text-white tracking-tight mb-4 opacity-0 ${
                 isVisible ? "animate-fade-up" : ""
               }`}
               style={{ animationDelay: "0.05s" }}

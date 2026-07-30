@@ -103,7 +103,7 @@ const Index = () => {
           
           <div className="mb-12 text-center">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary">Our Methodology</p>
-            <h2 className="text-3xl font-black tracking-tight text-white md:text-4xl">How We Work With You</h2>
+            <h2 className="text-2xl font-black tracking-tight text-white md:text-3xl">How We Work With You</h2>
           </div>
 
           {/* Scrolling Horizontal Timeline Track */}
@@ -149,7 +149,7 @@ const Index = () => {
                     }`} />
 
                     {/* Card Title */}
-                    <h3 className={`text-base md:text-sm font-extrabold tracking-tight transition-colors duration-300 ${isCurrent ? 'text-white' : 'text-slate-300'}`}>
+                    <h3 className={`text-sm md:text-[13px] font-extrabold tracking-tight transition-colors duration-300 ${isCurrent ? 'text-white' : 'text-slate-300'}`}>
                       {step.title}
                     </h3>
 
@@ -221,7 +221,7 @@ const Index = () => {
           <div className="mx-auto max-w-7xl">
             <div className="mb-12 text-center">
               <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary">Technology & Tools</p>
-              <h2 className="text-3xl font-black tracking-tight text-white md:text-4xl">Built With Modern Standards</h2>
+              <h2 className="text-2xl font-black tracking-tight text-white md:text-3xl">Built With Modern Standards</h2>
             </div>
             <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8">
               {technologyStack.map((tech, index) => {

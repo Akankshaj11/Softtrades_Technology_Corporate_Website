@@ -14,7 +14,7 @@ const Teams = () => {
               <div className={`space-y-6 opacity-0 ${isVisible ? "animate-fade-up" : ""}`}>
                 <div>
                   <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary mb-2">Leadership</p>
-                  <h1 className="text-4xl md:text-5xl font-black tracking-tight text-white leading-tight">Engineering leadership built on visible milestones</h1>
+                  <h1 className="text-3xl md:text-4xl font-black tracking-tight text-white leading-tight">Engineering leadership built on visible milestones</h1>
                 </div>
                 <p className="text-lg text-slate-350 leading-relaxed">Softtrades Technology aligns named leadership, senior developers, and system architects to drive product delivery from day one. We establish clear project ownership and transparent sprints so you always know what is being built.</p>
                 <div className="grid grid-cols-2 gap-4">
@@ -51,7 +51,7 @@ const Teams = () => {
             </div>
             <div className="space-y-5">
               <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary">Operating style</p>
-              <h2 className="text-3xl font-black tracking-tight text-white md:text-4xl">Agile production workflow designed for speed and reliability.</h2>
+              <h2 className="text-2xl font-black tracking-tight text-white md:text-3xl">Agile production workflow designed for speed and reliability.</h2>
               <p className="text-lg leading-8 text-slate-355">
                 Our development structure keeps communication channels flat and execution cycles short. By removing intermediate management layers, our technical directors work directly with active sprint teams to keep code quality consistent across strategy, development, and scaling phases.
               </p>

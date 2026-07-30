@@ -50,7 +50,7 @@ const MeetOurFounderSection = () => {
                 }`}
                 style={{ animationDelay: "0.05s" }}
               >
-                <h2 className="text-3xl md:text-4xl font-extrabold leading-tight text-white mb-3">
+                <h2 className="text-2xl md:text-3xl font-extrabold leading-tight text-white mb-3">
                   {t.name.en}
                 </h2>
 
@@ -72,7 +72,7 @@ const MeetOurFounderSection = () => {
             }`}
             style={{ animationDelay: "0.1s" }}
           >
-            <h3 className="text-2xl font-extrabold text-white mb-8">
+            <h3 className="text-xl font-extrabold text-white mb-8">
               {t.expertiseTitle.en}
             </h3>
 
@@ -82,7 +82,7 @@ const MeetOurFounderSection = () => {
                   key={i}
                   className="rounded-lg border border-slate-800 bg-[#0a152e] p-6 hover:bg-[#14264e] transition-all duration-300"
                 >
-                  <h4 className="text-lg font-bold text-white mb-2">
+                  <h4 className="text-base font-bold text-white mb-2">
                     {item.title}
                   </h4>
 

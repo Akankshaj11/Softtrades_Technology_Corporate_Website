@@ -18,7 +18,7 @@ const Reviews = () => {
             <div className="text-center space-y-6">
               <div>
                 <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary mb-2">Social Proof</p>
-                <h1 className="text-4xl md:text-5xl font-black tracking-tight text-white">Client Testimonials & Ratings</h1>
+                <h1 className="text-3xl md:text-4xl font-black tracking-tight text-white">Client Testimonials & Ratings</h1>
               </div>
               <p className="text-lg text-slate-350 leading-relaxed max-w-2xl mx-auto">These sample testimonials show the tone we aim for: steady communication, clear milestones, and outputs that feel polished and dependable.</p>
               <div className="flex flex-wrap justify-center gap-8 pt-6">
@@ -51,7 +51,7 @@ const Reviews = () => {
                   </div>
                   <p className="min-h-[4.75rem] flex-1 text-sm leading-6 text-slate-300">“{review.quote}”</p>
                   <div className="mt-4 border-t border-slate-800 pt-3">
-                    <h3 className="text-lg font-bold text-white">{review.name}</h3>
+                    <h3 className="text-base font-bold text-white">{review.name}</h3>
                     <p className="text-sm text-primary">{review.company}</p>
                   </div>
                 </article>

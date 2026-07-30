@@ -29,6 +29,7 @@ import incomax7 from "@/assets/incomax7.png";
 import incomax8 from "@/assets/incomax8.png";
 import incomax9 from "@/assets/incomax9.png";
 import incomax10 from "@/assets/incomax10.png";
+import incomax11 from "@/assets/incomax11.png";
 import founderimg from "@/assets/atul_nagane.jpeg";
 import teammate1 from "@/assets/akanksha_jedhe.png";
 import priyankaBhosale from "@/assets/priyanka_bhosale.jpeg";
@@ -258,6 +259,7 @@ export const projectCards = [
       incomax8,
       incomax9,
       incomax10,
+      incomax11,
     ],
     initialIndex: 0,
     tag: "Web Application",

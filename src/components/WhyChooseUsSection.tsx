@@ -57,7 +57,7 @@ const WhyChooseUsSection = () => {
             Why Choose Us
           </p>
           <h2 
-            className={`text-3xl font-black tracking-tight text-white md:text-4xl ${
+            className={`text-2xl font-black tracking-tight text-white md:text-3xl ${
               isInView ? "animate-slideUp" : "opacity-0"
             }`}
             style={{ animationDelay: isInView ? "0.2s" : undefined }}
@@ -143,7 +143,7 @@ const WhyChooseUsSection = () => {
                       </div>
 
                       {/* Header & Description */}
-                      <h3 className={`mb-3 text-lg md:text-xl font-bold tracking-tight text-left transition-colors duration-300 ${
+                      <h3 className={`mb-3 text-base md:text-lg font-bold tracking-tight text-left transition-colors duration-300 ${
                         isCenter ? "text-white" : "text-slate-200"
                       }`}>
                         {item.title}

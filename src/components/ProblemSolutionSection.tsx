@@ -13,7 +13,7 @@ const ProblemSolutionSection = () => {
           <span className={`inline-block text-sm font-semibold text-primary uppercase tracking-wider mb-3 opacity-0 ${isVisible ? "animate-fade-up" : ""}`}>
             Teams
           </span>
-          <h2 className={`text-3xl md:text-5xl font-extrabold text-white mb-5 opacity-0 ${isVisible ? "animate-fade-up" : ""}`} style={{ animationDelay: "0.05s" }}>
+          <h2 className={`text-2xl md:text-4xl font-extrabold text-white mb-5 opacity-0 ${isVisible ? "animate-fade-up" : ""}`} style={{ animationDelay: "0.05s" }}>
             Built by a specialized leadership team
           </h2>
           
@@ -33,7 +33,7 @@ const ProblemSolutionSection = () => {
               </div>
               <div className="p-4">
                 <p className="text-[11px] uppercase tracking-[0.2em] text-primary font-semibold mb-2">Softtrades Team</p>
-                <h3 className="text-lg font-bold text-white mb-1">{member.name}</h3>
+                <h3 className="text-base font-bold text-white mb-1">{member.name}</h3>
                 <p className="text-xs font-semibold text-primary mb-3">{member.designation}</p>
                 <p className="text-sm text-slate-400 leading-6">{member.summary}</p>
               </div>

@@ -24,7 +24,7 @@ const CTASection = () => {
               <span className="text-primary text-sm font-medium">{t.badge.en}</span>
             </div>
 
-            <h2 className="text-3xl md:text-5xl font-black text-white mb-5 leading-tight">
+            <h2 className="text-2xl md:text-4xl font-black text-white mb-5 leading-tight">
               {t.headline1.en}<br />
               {t.headline2.en}
             </h2>

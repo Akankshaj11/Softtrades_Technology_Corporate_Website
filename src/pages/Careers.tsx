@@ -219,7 +219,7 @@ const Careers = () => {
                       <div className="flex items-start justify-between gap-4">
                         <div className="space-y-3">
                           <div>
-                            <h3 className="text-lg font-bold text-white">{job.title}</h3>
+                            <h3 className="text-base font-bold text-white">{job.title}</h3>
                             <p className="mt-2 text-sm text-slate-350">{job.description}</p>
                           </div>
 
@@ -288,7 +288,7 @@ const Careers = () => {
                 >
                   <div className="mb-4 flex items-start justify-between gap-4">
                     <div>
-                      <h2 className="text-2xl font-bold text-white">{selectedJob.title}</h2>
+                      <h2 className="text-xl font-bold text-white">{selectedJob.title}</h2>
                       <div className="mt-2 flex flex-wrap items-center gap-2">
                         {selectedJob.experienceLevels.map((item) => (
                           <Tag key={item}>{item}</Tag>

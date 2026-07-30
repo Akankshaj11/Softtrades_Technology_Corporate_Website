@@ -15,7 +15,7 @@ const Contact = () => {
             <div className={`text-center space-y-6 opacity-0 ${isVisible ? "animate-fade-up" : ""}`}>
               <div>
                 <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary mb-2">Get in Touch</p>
-                <h1 className="text-4xl md:text-5xl font-black tracking-tight text-white">Let's Talk About Your Project</h1>
+                <h1 className="text-3xl md:text-4xl font-black tracking-tight text-white">Let's Talk About Your Project</h1>
               </div>
               <div className="flex flex-wrap justify-center gap-8 pt-4">
                 <div className="text-center">

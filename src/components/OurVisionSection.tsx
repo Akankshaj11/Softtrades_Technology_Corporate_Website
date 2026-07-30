@@ -29,7 +29,7 @@ const OurVisionSection = () => {
               <span className="inline-block text-xs font-semibold text-primary uppercase tracking-[0.2em] mb-4">
                 {tv.badge.en}
               </span>
-              <h2 className="text-2xl md:text-3xl font-extrabold leading-snug text-white mb-6">
+              <h2 className="text-xl md:text-2xl font-extrabold leading-snug text-white mb-6">
                 {tv.headline.en}
               </h2>
               <p className="text-xs uppercase tracking-wider text-slate-400 mb-6 font-bold">
@@ -58,7 +58,7 @@ const OurVisionSection = () => {
               <span className="inline-block text-xs font-semibold text-primary uppercase tracking-[0.2em] mb-4">
                 Our Mission
               </span>
-              <h2 className="text-2xl md:text-3xl font-extrabold leading-snug text-white mb-6">
+              <h2 className="text-xl md:text-2xl font-extrabold leading-snug text-white mb-6">
                 We deliver reliable software through technical precision and transparent communication.
               </h2>
               <p className="text-xs uppercase tracking-wider text-slate-400 mb-6 font-bold">

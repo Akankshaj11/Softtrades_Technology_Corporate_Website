@@ -107,7 +107,7 @@ const WhyClientsTrustUs = () => {
             Our Strengths
           </p>
           <h2 
-            className={`text-3xl font-black tracking-tight text-white md:text-4xl ${
+            className={`text-2xl font-black tracking-tight text-white md:text-3xl ${
               isInView ? "animate-slideUp" : "opacity-0"
             }`}
             style={{ animationDelay: isInView ? "0.2s" : undefined }}
@@ -252,7 +252,7 @@ const WhyClientsTrustUs = () => {
                   <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-110 transition-all duration-300">
                     <IconComponent className="h-6 w-6" />
                   </div>
-                  <h3 className="font-extrabold text-base text-white group-hover:text-primary transition-colors duration-300">
+                  <h3 className="font-extrabold text-sm text-white group-hover:text-primary transition-colors duration-300">
                     {feature.title}
                   </h3>
                 </div>

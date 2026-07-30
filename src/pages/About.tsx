@@ -61,7 +61,7 @@ const About = () => {
                   <span className="inline-block text-sm font-bold uppercase tracking-[0.22em] text-primary mb-2">
                     Who We Are
                   </span>
-                  <h1 className="text-4xl md:text-5xl font-black tracking-tight text-white">
+                  <h1 className="text-3xl md:text-4xl font-black tracking-tight text-white">
                     About Us
                   </h1>
                 </div>

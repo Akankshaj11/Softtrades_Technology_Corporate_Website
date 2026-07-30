@@ -120,7 +120,7 @@ const PageHero = ({
           </div>
 
           <div className="space-y-5">
-            <h1 className="max-w-3xl animate-fade-up text-2xl font-black tracking-tight text-white sm:text-3xl md:text-4xl lg:text-5xl">
+            <h1 className="max-w-3xl animate-fade-up text-3xl md:text-4xl font-black tracking-tight text-white">
               {hasBusinessesWord ? (
                 <>
                   {titleParts[0]}

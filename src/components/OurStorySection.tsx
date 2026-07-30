@@ -34,7 +34,7 @@ const OurStorySection = () => {
             </span>
 
             <h2
-              className={`text-3xl md:text-4xl font-extrabold leading-tight text-white opacity-0 ${
+              className={`text-2xl md:text-3xl font-extrabold leading-tight text-white opacity-0 ${
                 isVisible ? "animate-fade-up" : ""
               }`}
               style={{ animationDelay: "0.05s" }}
